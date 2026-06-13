@@ -1,0 +1,331 @@
+{
+  "schemaVersion": "1.0-writing-study",
+  "generatedAt": "2026-06-12T09:37:04",
+  "templates": [
+    {
+      "id": "template_01",
+      "templateName": "正式投诉邮件模板",
+      "taskType": "correo_formal_reclamacion",
+      "structure": [
+        {
+          "part": "Saludo",
+          "template": "Estimado/a señor/a:",
+          "note": "正式邮件开头"
+        },
+        {
+          "part": "Motivo",
+          "template": "Me dirijo a usted para [solicitar/informar/reclamar]...",
+          "note": "说明写信目的"
+        },
+        {
+          "part": "Desarrollo",
+          "template": "En primer lugar,... Además,...",
+          "note": "说明背景和理由"
+        },
+        {
+          "part": "Petición",
+          "template": "Le agradecería que [subjuntivo]...",
+          "note": "礼貌请求"
+        },
+        {
+          "part": "Despedida",
+          "template": "Quedo a la espera de su respuesta. Atentamente,",
+          "note": "正式结尾"
+        }
+      ],
+      "fullTemplate": "Estimado/a señor/a:\nMe dirijo a usted para [solicitar/informar/reclamar]...\nEn primer lugar,... Además,...\nLe agradecería que [subjuntivo]...\nQuedo a la espera de su respuesta. Atentamente,",
+      "whenToUse": "投诉服务、产品、课程安排等",
+      "avoid": "不要使用过于情绪化或口语化表达"
+    },
+    {
+      "id": "template_02",
+      "templateName": "正式申请信模板",
+      "taskType": "solicitud",
+      "structure": [
+        {
+          "part": "Saludo",
+          "template": "Estimado/a señor/a:",
+          "note": "正式邮件开头"
+        },
+        {
+          "part": "Motivo",
+          "template": "Me dirijo a usted para [solicitar/informar/reclamar]...",
+          "note": "说明写信目的"
+        },
+        {
+          "part": "Desarrollo",
+          "template": "En primer lugar,... Además,...",
+          "note": "说明背景和理由"
+        },
+        {
+          "part": "Petición",
+          "template": "Le agradecería que [subjuntivo]...",
+          "note": "礼貌请求"
+        },
+        {
+          "part": "Despedida",
+          "template": "Quedo a la espera de su respuesta. Atentamente,",
+          "note": "正式结尾"
+        }
+      ],
+      "fullTemplate": "Estimado/a señor/a:\nMe dirijo a usted para [solicitar/informar/reclamar]...\nEn primer lugar,... Además,...\nLe agradecería que [subjuntivo]...\nQuedo a la espera de su respuesta. Atentamente,",
+      "whenToUse": "申请课程、奖学金、志愿活动",
+      "avoid": "不要只说想参加，要说明动机和优势"
+    },
+    {
+      "id": "template_03",
+      "templateName": "正式建议信模板",
+      "taskType": "correo_sugerencia",
+      "structure": [
+        {
+          "part": "Saludo",
+          "template": "Estimado/a señor/a:",
+          "note": "正式邮件开头"
+        },
+        {
+          "part": "Motivo",
+          "template": "Me dirijo a usted para [solicitar/informar/reclamar]...",
+          "note": "说明写信目的"
+        },
+        {
+          "part": "Desarrollo",
+          "template": "En primer lugar,... Además,...",
+          "note": "说明背景和理由"
+        },
+        {
+          "part": "Petición",
+          "template": "Le agradecería que [subjuntivo]...",
+          "note": "礼貌请求"
+        },
+        {
+          "part": "Despedida",
+          "template": "Quedo a la espera de su respuesta. Atentamente,",
+          "note": "正式结尾"
+        }
+      ],
+      "fullTemplate": "Estimado/a señor/a:\nMe dirijo a usted para [solicitar/informar/reclamar]...\nEn primer lugar,... Además,...\nLe agradecería que [subjuntivo]...\nQuedo a la espera de su respuesta. Atentamente,",
+      "whenToUse": "对课程、服务或公共项目提出建议",
+      "avoid": "建议要具体，不能只写 debería mejorar"
+    },
+    {
+      "id": "template_04",
+      "templateName": "普通正式邮件模板",
+      "taskType": "correo_formal",
+      "structure": [
+        {
+          "part": "Saludo",
+          "template": "Estimado/a señor/a:",
+          "note": "正式邮件开头"
+        },
+        {
+          "part": "Motivo",
+          "template": "Me dirijo a usted para [solicitar/informar/reclamar]...",
+          "note": "说明写信目的"
+        },
+        {
+          "part": "Desarrollo",
+          "template": "En primer lugar,... Además,...",
+          "note": "说明背景和理由"
+        },
+        {
+          "part": "Petición",
+          "template": "Le agradecería que [subjuntivo]...",
+          "note": "礼貌请求"
+        },
+        {
+          "part": "Despedida",
+          "template": "Quedo a la espera de su respuesta. Atentamente,",
+          "note": "正式结尾"
+        }
+      ],
+      "fullTemplate": "Estimado/a señor/a:\nMe dirijo a usted para [solicitar/informar/reclamar]...\nEn primer lugar,... Además,...\nLe agradecería que [subjuntivo]...\nQuedo a la espera de su respuesta. Atentamente,",
+      "whenToUse": "请求信息、解释情况、感谢或取消预约",
+      "avoid": "避免 tú 和口语缩写"
+    },
+    {
+      "id": "template_05",
+      "templateName": "非正式邮件模板",
+      "taskType": "correo_informal",
+      "structure": [
+        {
+          "part": "Saludo",
+          "template": "Estimado/a señor/a:",
+          "note": "正式邮件开头"
+        },
+        {
+          "part": "Motivo",
+          "template": "Me dirijo a usted para [solicitar/informar/reclamar]...",
+          "note": "说明写信目的"
+        },
+        {
+          "part": "Desarrollo",
+          "template": "En primer lugar,... Además,...",
+          "note": "说明背景和理由"
+        },
+        {
+          "part": "Petición",
+          "template": "Le agradecería que [subjuntivo]...",
+          "note": "礼貌请求"
+        },
+        {
+          "part": "Despedida",
+          "template": "Quedo a la espera de su respuesta. Atentamente,",
+          "note": "正式结尾"
+        }
+      ],
+      "fullTemplate": "Estimado/a señor/a:\nMe dirijo a usted para [solicitar/informar/reclamar]...\nEn primer lugar,... Además,...\nLe agradecería que [subjuntivo]...\nQuedo a la espera de su respuesta. Atentamente,",
+      "whenToUse": "写给朋友或同学的建议和经验分享",
+      "avoid": "不要过度正式"
+    },
+    {
+      "id": "template_06",
+      "templateName": "观点文章模板",
+      "taskType": "articulo_opinion",
+      "structure": [
+        {
+          "part": "Inicio",
+          "template": "En relación con [tema], me gustaría señalar que...",
+          "note": "引入主题"
+        },
+        {
+          "part": "Desarrollo",
+          "template": "Por una parte, [argumento]. Además, [argumento].",
+          "note": "展开理由"
+        },
+        {
+          "part": "Matiz",
+          "template": "Sin embargo, también conviene tener en cuenta...",
+          "note": "转折或让步"
+        },
+        {
+          "part": "Cierre",
+          "template": "En conclusión, considero que...",
+          "note": "总结立场或请求"
+        }
+      ],
+      "fullTemplate": "En relación con [tema], me gustaría señalar que...\nPor una parte, [argumento]. Además, [argumento].\nSin embargo, también conviene tener en cuenta...\nEn conclusión, considero que...",
+      "whenToUse": "Tarea 2 观点论证",
+      "avoid": "不要只列观点，要有例子和总结"
+    },
+    {
+      "id": "template_07",
+      "templateName": "论坛评论模板",
+      "taskType": "comentario_foro",
+      "structure": [
+        {
+          "part": "Inicio",
+          "template": "En relación con [tema], me gustaría señalar que...",
+          "note": "引入主题"
+        },
+        {
+          "part": "Desarrollo",
+          "template": "Por una parte, [argumento]. Además, [argumento].",
+          "note": "展开理由"
+        },
+        {
+          "part": "Matiz",
+          "template": "Sin embargo, también conviene tener en cuenta...",
+          "note": "转折或让步"
+        },
+        {
+          "part": "Cierre",
+          "template": "En conclusión, considero que...",
+          "note": "总结立场或请求"
+        }
+      ],
+      "fullTemplate": "En relación con [tema], me gustaría señalar que...\nPor una parte, [argumento]. Además, [argumento].\nSin embargo, también conviene tener en cuenta...\nEn conclusión, considero que...",
+      "whenToUse": "回应论坛讨论或网友观点",
+      "avoid": "不要完全脱离原帖"
+    },
+    {
+      "id": "template_08",
+      "templateName": "报告建议模板",
+      "taskType": "informe_recomendacion",
+      "structure": [
+        {
+          "part": "Inicio",
+          "template": "En relación con [tema], me gustaría señalar que...",
+          "note": "引入主题"
+        },
+        {
+          "part": "Desarrollo",
+          "template": "Por una parte, [argumento]. Además, [argumento].",
+          "note": "展开理由"
+        },
+        {
+          "part": "Matiz",
+          "template": "Sin embargo, también conviene tener en cuenta...",
+          "note": "转折或让步"
+        },
+        {
+          "part": "Cierre",
+          "template": "En conclusión, considero que...",
+          "note": "总结立场或请求"
+        }
+      ],
+      "fullTemplate": "En relación con [tema], me gustaría señalar que...\nPor una parte, [argumento]. Además, [argumento].\nSin embargo, también conviene tener en cuenta...\nEn conclusión, considero que...",
+      "whenToUse": "总结现象并提出建议",
+      "avoid": "避免情绪化，保持客观"
+    },
+    {
+      "id": "template_09",
+      "templateName": "对比选择类模板",
+      "taskType": "comparacion_eleccion",
+      "structure": [
+        {
+          "part": "Inicio",
+          "template": "En relación con [tema], me gustaría señalar que...",
+          "note": "引入主题"
+        },
+        {
+          "part": "Desarrollo",
+          "template": "Por una parte, [argumento]. Además, [argumento].",
+          "note": "展开理由"
+        },
+        {
+          "part": "Matiz",
+          "template": "Sin embargo, también conviene tener en cuenta...",
+          "note": "转折或让步"
+        },
+        {
+          "part": "Cierre",
+          "template": "En conclusión, considero que...",
+          "note": "总结立场或请求"
+        }
+      ],
+      "fullTemplate": "En relación con [tema], me gustaría señalar que...\nPor una parte, [argumento]. Además, [argumento].\nSin embargo, también conviene tener en cuenta...\nEn conclusión, considero que...",
+      "whenToUse": "比较两种方案并做选择",
+      "avoid": "两边都要比较，最后明确选择"
+    },
+    {
+      "id": "template_10",
+      "templateName": "问题解决类模板",
+      "taskType": "problema_solucion",
+      "structure": [
+        {
+          "part": "Inicio",
+          "template": "En relación con [tema], me gustaría señalar que...",
+          "note": "引入主题"
+        },
+        {
+          "part": "Desarrollo",
+          "template": "Por una parte, [argumento]. Además, [argumento].",
+          "note": "展开理由"
+        },
+        {
+          "part": "Matiz",
+          "template": "Sin embargo, también conviene tener en cuenta...",
+          "note": "转折或让步"
+        },
+        {
+          "part": "Cierre",
+          "template": "En conclusión, considero que...",
+          "note": "总结立场或请求"
+        }
+      ],
+      "fullTemplate": "En relación con [tema], me gustaría señalar que...\nPor una parte, [argumento]. Además, [argumento].\nSin embargo, también conviene tener en cuenta...\nEn conclusión, considero que...",
+      "whenToUse": "分析问题、原因和措施",
+      "avoid": "措施要对应问题"
+    }
+  ]
+}

@@ -1,0 +1,846 @@
+{
+  "schemaVersion": "1.0-writing-study",
+  "generatedAt": "2026-06-12T09:37:04",
+  "phrases": [
+    {
+      "id": "phrase_001",
+      "expression": "En los últimos años,",
+      "meaning": "近年来",
+      "category": "开头表达",
+      "register": "neutral",
+      "level": "B2",
+      "example": "En los últimos años, la educación en línea ha ganado protagonismo.",
+      "replaceablePattern": "En los últimos años, + oración / complemento",
+      "memoryTip": "适合作文开头引出现象",
+      "themes": [
+        "开头"
+      ]
+    },
+    {
+      "id": "phrase_002",
+      "expression": "Actualmente,",
+      "meaning": "目前",
+      "category": "开头表达",
+      "register": "neutral",
+      "level": "B2",
+      "example": "Actualmente, muchas empresas permiten trabajar a distancia.",
+      "replaceablePattern": "Actualmente, + oración / complemento",
+      "memoryTip": "比 ahora 更正式",
+      "themes": [
+        "开头"
+      ]
+    },
+    {
+      "id": "phrase_003",
+      "expression": "El tema de... genera cada vez más debate",
+      "meaning": "……的话题引发越来越多讨论",
+      "category": "开头表达",
+      "register": "neutral",
+      "level": "B2",
+      "example": "El tema de la movilidad urbana genera cada vez más debate.",
+      "replaceablePattern": "El tema de... genera cada vez más debate + oración / complemento",
+      "memoryTip": "适合观点文章开头",
+      "themes": [
+        "开头"
+      ]
+    },
+    {
+      "id": "phrase_004",
+      "expression": "En definitiva,",
+      "meaning": "总而言之",
+      "category": "结尾表达",
+      "register": "neutral",
+      "level": "B2",
+      "example": "En definitiva, la solución requiere responsabilidad compartida.",
+      "replaceablePattern": "En definitiva, + oración / complemento",
+      "memoryTip": "适合收束全文",
+      "themes": [
+        "结尾"
+      ]
+    },
+    {
+      "id": "phrase_005",
+      "expression": "Por todo lo anterior,",
+      "meaning": "基于以上原因",
+      "category": "结尾表达",
+      "register": "neutral",
+      "level": "B2",
+      "example": "Por todo lo anterior, considero necesario tomar medidas.",
+      "replaceablePattern": "Por todo lo anterior, + oración / complemento",
+      "memoryTip": "自然引出结论",
+      "themes": [
+        "结尾"
+      ]
+    },
+    {
+      "id": "phrase_006",
+      "expression": "Quedo a la espera de su respuesta",
+      "meaning": "期待您的回复",
+      "category": "结尾表达",
+      "register": "neutral",
+      "level": "B2",
+      "example": "Quedo a la espera de su respuesta.",
+      "replaceablePattern": "Quedo a la espera de su respuesta + oración / complemento",
+      "memoryTip": "正式邮件结尾",
+      "themes": [
+        "结尾"
+      ]
+    },
+    {
+      "id": "phrase_007",
+      "expression": "Me dirijo a usted para...",
+      "meaning": "我写信给您是为了……",
+      "category": "正式邮件表达",
+      "register": "formal",
+      "level": "B2",
+      "example": "Me dirijo a usted para solicitar más información.",
+      "replaceablePattern": "Me dirijo a usted para... + oración / complemento",
+      "memoryTip": "正式邮件万能开头",
+      "themes": [
+        "正式邮件"
+      ]
+    },
+    {
+      "id": "phrase_008",
+      "expression": "Le agradecería que...",
+      "meaning": "如果您能……我将不胜感激",
+      "category": "正式邮件表达",
+      "register": "formal",
+      "level": "B2",
+      "example": "Le agradecería que me enviara los detalles.",
+      "replaceablePattern": "Le agradecería que... + oración / complemento",
+      "memoryTip": "礼貌条件式",
+      "themes": [
+        "正式邮件"
+      ]
+    },
+    {
+      "id": "phrase_009",
+      "expression": "Atentamente,",
+      "meaning": "此致",
+      "category": "正式邮件表达",
+      "register": "formal",
+      "level": "B2",
+      "example": "Atentamente, Ana López.",
+      "replaceablePattern": "Atentamente, + oración / complemento",
+      "memoryTip": "正式落款",
+      "themes": [
+        "正式邮件"
+      ]
+    },
+    {
+      "id": "phrase_010",
+      "expression": "presentar una reclamación",
+      "meaning": "提出投诉",
+      "category": "投诉表达",
+      "register": "formal",
+      "level": "B2",
+      "example": "Deseo presentar una reclamación por el servicio recibido.",
+      "replaceablePattern": "presentar una reclamación + oración / complemento",
+      "memoryTip": "投诉信核心搭配",
+      "themes": [
+        "投诉"
+      ]
+    },
+    {
+      "id": "phrase_011",
+      "expression": "ocasionar inconvenientes",
+      "meaning": "造成不便",
+      "category": "投诉表达",
+      "register": "formal",
+      "level": "B2",
+      "example": "El retraso me ocasionó varios inconvenientes.",
+      "replaceablePattern": "ocasionar inconvenientes + oración / complemento",
+      "memoryTip": "描述影响",
+      "themes": [
+        "投诉"
+      ]
+    },
+    {
+      "id": "phrase_012",
+      "expression": "solicitar una compensación",
+      "meaning": "请求补偿",
+      "category": "投诉表达",
+      "register": "formal",
+      "level": "B2",
+      "example": "Solicito una compensación adecuada.",
+      "replaceablePattern": "solicitar una compensación + oración / complemento",
+      "memoryTip": "表达诉求",
+      "themes": [
+        "投诉"
+      ]
+    },
+    {
+      "id": "phrase_013",
+      "expression": "Sería conveniente que + subjuntivo",
+      "meaning": "……会比较合适",
+      "category": "建议表达",
+      "register": "formal",
+      "level": "B2",
+      "example": "Sería conveniente que se ampliara el horario.",
+      "replaceablePattern": "Sería conveniente que + subjuntivo + oración / complemento",
+      "memoryTip": "高分建议句",
+      "themes": [
+        "建议"
+      ]
+    },
+    {
+      "id": "phrase_014",
+      "expression": "proponer una mejora",
+      "meaning": "提出改进",
+      "category": "建议表达",
+      "register": "formal",
+      "level": "B2",
+      "example": "Me gustaría proponer una mejora en la organización.",
+      "replaceablePattern": "proponer una mejora + oración / complemento",
+      "memoryTip": "建议信常用",
+      "themes": [
+        "建议"
+      ]
+    },
+    {
+      "id": "phrase_015",
+      "expression": "tomar medidas",
+      "meaning": "采取措施",
+      "category": "建议表达",
+      "register": "formal",
+      "level": "B2",
+      "example": "Es necesario tomar medidas cuanto antes.",
+      "replaceablePattern": "tomar medidas + oración / complemento",
+      "memoryTip": "社会话题万能搭配",
+      "themes": [
+        "建议"
+      ]
+    },
+    {
+      "id": "phrase_016",
+      "expression": "Desde mi punto de vista,",
+      "meaning": "在我看来",
+      "category": "观点表达",
+      "register": "neutral",
+      "level": "B2",
+      "example": "Desde mi punto de vista, la tecnología debe usarse con criterio.",
+      "replaceablePattern": "Desde mi punto de vista, + oración / complemento",
+      "memoryTip": "比 yo pienso 更正式",
+      "themes": [
+        "观点"
+      ]
+    },
+    {
+      "id": "phrase_017",
+      "expression": "Considero que...",
+      "meaning": "我认为",
+      "category": "观点表达",
+      "register": "neutral",
+      "level": "B2",
+      "example": "Considero que la educación presencial sigue siendo necesaria.",
+      "replaceablePattern": "Considero que... + oración / complemento",
+      "memoryTip": "清晰表达立场",
+      "themes": [
+        "观点"
+      ]
+    },
+    {
+      "id": "phrase_018",
+      "expression": "Me parece fundamental que...",
+      "meaning": "我觉得……很关键",
+      "category": "观点表达",
+      "register": "neutral",
+      "level": "B2",
+      "example": "Me parece fundamental que se proteja la privacidad.",
+      "replaceablePattern": "Me parece fundamental que... + oración / complemento",
+      "memoryTip": "后接虚拟式",
+      "themes": [
+        "观点"
+      ]
+    },
+    {
+      "id": "phrase_019",
+      "expression": "debido a",
+      "meaning": "由于",
+      "category": "因果连接",
+      "register": "neutral",
+      "level": "B2",
+      "example": "El problema aumentó debido a la falta de planificación.",
+      "replaceablePattern": "debido a + oración / complemento",
+      "memoryTip": "后接名词",
+      "themes": [
+        "因果连接"
+      ]
+    },
+    {
+      "id": "phrase_020",
+      "expression": "por ello",
+      "meaning": "因此",
+      "category": "因果连接",
+      "register": "neutral",
+      "level": "B2",
+      "example": "Por ello, conviene revisar el sistema.",
+      "replaceablePattern": "por ello + oración / complemento",
+      "memoryTip": "句间因果",
+      "themes": [
+        "因果连接"
+      ]
+    },
+    {
+      "id": "phrase_021",
+      "expression": "como consecuencia",
+      "meaning": "结果是",
+      "category": "因果连接",
+      "register": "neutral",
+      "level": "B2",
+      "example": "Como consecuencia, muchos usuarios perdieron la confianza.",
+      "replaceablePattern": "como consecuencia + oración / complemento",
+      "memoryTip": "说明后果",
+      "themes": [
+        "因果连接"
+      ]
+    },
+    {
+      "id": "phrase_022",
+      "expression": "sin embargo",
+      "meaning": "然而",
+      "category": "转折连接",
+      "register": "neutral",
+      "level": "B2",
+      "example": "Sin embargo, esta medida no resuelve todos los problemas.",
+      "replaceablePattern": "sin embargo + oración / complemento",
+      "memoryTip": "正式转折",
+      "themes": [
+        "转折连接"
+      ]
+    },
+    {
+      "id": "phrase_023",
+      "expression": "no obstante",
+      "meaning": "不过",
+      "category": "转折连接",
+      "register": "neutral",
+      "level": "B2",
+      "example": "No obstante, conviene analizar sus límites.",
+      "replaceablePattern": "no obstante + oración / complemento",
+      "memoryTip": "比 pero 更书面",
+      "themes": [
+        "转折连接"
+      ]
+    },
+    {
+      "id": "phrase_024",
+      "expression": "aun así",
+      "meaning": "即便如此",
+      "category": "转折连接",
+      "register": "neutral",
+      "level": "B2",
+      "example": "Aun así, la propuesta puede ser útil.",
+      "replaceablePattern": "aun así + oración / complemento",
+      "memoryTip": "让步后转折",
+      "themes": [
+        "转折连接"
+      ]
+    },
+    {
+      "id": "phrase_025",
+      "expression": "además",
+      "meaning": "此外",
+      "category": "递进连接",
+      "register": "neutral",
+      "level": "B2",
+      "example": "Además, la medida reduciría los gastos.",
+      "replaceablePattern": "además + oración / complemento",
+      "memoryTip": "最常用递进",
+      "themes": [
+        "递进连接"
+      ]
+    },
+    {
+      "id": "phrase_026",
+      "expression": "asimismo",
+      "meaning": "同样/此外",
+      "category": "递进连接",
+      "register": "neutral",
+      "level": "B2",
+      "example": "Asimismo, mejoraría la convivencia.",
+      "replaceablePattern": "asimismo + oración / complemento",
+      "memoryTip": "书面递进",
+      "themes": [
+        "递进连接"
+      ]
+    },
+    {
+      "id": "phrase_027",
+      "expression": "no solo..., sino también...",
+      "meaning": "不仅……而且……",
+      "category": "递进连接",
+      "register": "neutral",
+      "level": "B2",
+      "example": "No solo ahorra tiempo, sino también recursos.",
+      "replaceablePattern": "no solo..., sino también... + oración / complemento",
+      "memoryTip": "高分并列结构",
+      "themes": [
+        "递进连接"
+      ]
+    },
+    {
+      "id": "phrase_028",
+      "expression": "en resumen",
+      "meaning": "总结来说",
+      "category": "总结连接",
+      "register": "neutral",
+      "level": "B2",
+      "example": "En resumen, la propuesta es viable.",
+      "replaceablePattern": "en resumen + oración / complemento",
+      "memoryTip": "简洁总结",
+      "themes": [
+        "总结连接"
+      ]
+    },
+    {
+      "id": "phrase_029",
+      "expression": "en conclusión",
+      "meaning": "总之",
+      "category": "总结连接",
+      "register": "neutral",
+      "level": "B2",
+      "example": "En conclusión, conviene actuar con prudencia.",
+      "replaceablePattern": "en conclusión + oración / complemento",
+      "memoryTip": "议论文结尾",
+      "themes": [
+        "总结连接"
+      ]
+    },
+    {
+      "id": "phrase_030",
+      "expression": "por consiguiente",
+      "meaning": "因此",
+      "category": "总结连接",
+      "register": "neutral",
+      "level": "B2",
+      "example": "Por consiguiente, se necesitan soluciones coordinadas.",
+      "replaceablePattern": "por consiguiente + oración / complemento",
+      "memoryTip": "正式推论",
+      "themes": [
+        "总结连接"
+      ]
+    },
+    {
+      "id": "phrase_031",
+      "expression": "por ejemplo",
+      "meaning": "例如",
+      "category": "举例表达",
+      "register": "neutral",
+      "level": "B2",
+      "example": "Por ejemplo, muchas universidades ya ofrecen tutorías en línea.",
+      "replaceablePattern": "por ejemplo + oración / complemento",
+      "memoryTip": "基础举例",
+      "themes": [
+        "举例"
+      ]
+    },
+    {
+      "id": "phrase_032",
+      "expression": "un buen ejemplo de ello es...",
+      "meaning": "一个好例子是……",
+      "category": "举例表达",
+      "register": "neutral",
+      "level": "B2",
+      "example": "Un buen ejemplo de ello es el transporte público nocturno.",
+      "replaceablePattern": "un buen ejemplo de ello es... + oración / complemento",
+      "memoryTip": "展开例证",
+      "themes": [
+        "举例"
+      ]
+    },
+    {
+      "id": "phrase_033",
+      "expression": "tal como ocurre en...",
+      "meaning": "正如……中发生的那样",
+      "category": "举例表达",
+      "register": "neutral",
+      "level": "B2",
+      "example": "Tal como ocurre en muchas ciudades europeas, la bicicleta gana espacio.",
+      "replaceablePattern": "tal como ocurre en... + oración / complemento",
+      "memoryTip": "比较型例子",
+      "themes": [
+        "举例"
+      ]
+    },
+    {
+      "id": "phrase_034",
+      "expression": "a diferencia de",
+      "meaning": "不同于",
+      "category": "对比表达",
+      "register": "neutral",
+      "level": "B2",
+      "example": "A diferencia de las clases tradicionales, los cursos en línea ofrecen flexibilidad.",
+      "replaceablePattern": "a diferencia de + oración / complemento",
+      "memoryTip": "对比结构",
+      "themes": [
+        "对比"
+      ]
+    },
+    {
+      "id": "phrase_035",
+      "expression": "mientras que",
+      "meaning": "而",
+      "category": "对比表达",
+      "register": "neutral",
+      "level": "B2",
+      "example": "El coche ofrece comodidad, mientras que el transporte público reduce emisiones.",
+      "replaceablePattern": "mientras que + oración / complemento",
+      "memoryTip": "双边对比",
+      "themes": [
+        "对比"
+      ]
+    },
+    {
+      "id": "phrase_036",
+      "expression": "por una parte... por otra",
+      "meaning": "一方面……另一方面",
+      "category": "对比表达",
+      "register": "neutral",
+      "level": "B2",
+      "example": "Por una parte es práctico; por otra, resulta caro.",
+      "replaceablePattern": "por una parte... por otra + oración / complemento",
+      "memoryTip": "平衡论证",
+      "themes": [
+        "对比"
+      ]
+    },
+    {
+      "id": "phrase_037",
+      "expression": "la convivencia ciudadana",
+      "meaning": "市民共处",
+      "category": "社会议题表达",
+      "register": "neutral",
+      "level": "B2",
+      "example": "La convivencia ciudadana depende del respeto mutuo.",
+      "replaceablePattern": "la convivencia ciudadana + oración / complemento",
+      "memoryTip": "城市生活主题",
+      "themes": [
+        "社会议题"
+      ]
+    },
+    {
+      "id": "phrase_038",
+      "expression": "la igualdad de oportunidades",
+      "meaning": "机会平等",
+      "category": "社会议题表达",
+      "register": "neutral",
+      "level": "B2",
+      "example": "La educación favorece la igualdad de oportunidades.",
+      "replaceablePattern": "la igualdad de oportunidades + oración / complemento",
+      "memoryTip": "社会议题高频",
+      "themes": [
+        "社会议题"
+      ]
+    },
+    {
+      "id": "phrase_039",
+      "expression": "la participación ciudadana",
+      "meaning": "公民参与",
+      "category": "社会议题表达",
+      "register": "neutral",
+      "level": "B2",
+      "example": "La participación ciudadana mejora las políticas públicas.",
+      "replaceablePattern": "la participación ciudadana + oración / complemento",
+      "memoryTip": "公共服务主题",
+      "themes": [
+        "社会议题"
+      ]
+    },
+    {
+      "id": "phrase_040",
+      "expression": "aprendizaje autónomo",
+      "meaning": "自主学习",
+      "category": "教育主题表达",
+      "register": "neutral",
+      "level": "B2",
+      "example": "El aprendizaje autónomo exige disciplina.",
+      "replaceablePattern": "aprendizaje autónomo + oración / complemento",
+      "memoryTip": "教育主题核心词",
+      "themes": [
+        "教育"
+      ]
+    },
+    {
+      "id": "phrase_041",
+      "expression": "formación continua",
+      "meaning": "持续培训",
+      "category": "教育主题表达",
+      "register": "neutral",
+      "level": "B2",
+      "example": "La formación continua es esencial en el mercado laboral.",
+      "replaceablePattern": "formación continua + oración / complemento",
+      "memoryTip": "工作教育交叉",
+      "themes": [
+        "教育"
+      ]
+    },
+    {
+      "id": "phrase_042",
+      "expression": "pensamiento crítico",
+      "meaning": "批判性思维",
+      "category": "教育主题表达",
+      "register": "neutral",
+      "level": "B2",
+      "example": "La escuela debe desarrollar el pensamiento crítico.",
+      "replaceablePattern": "pensamiento crítico + oración / complemento",
+      "memoryTip": "高分抽象名词",
+      "themes": [
+        "教育"
+      ]
+    },
+    {
+      "id": "phrase_043",
+      "expression": "conciliación laboral",
+      "meaning": "工作与生活平衡",
+      "category": "工作主题表达",
+      "register": "neutral",
+      "level": "B2",
+      "example": "La conciliación laboral mejora la productividad.",
+      "replaceablePattern": "conciliación laboral + oración / complemento",
+      "memoryTip": "职场主题",
+      "themes": [
+        "工作"
+      ]
+    },
+    {
+      "id": "phrase_044",
+      "expression": "desarrollo profesional",
+      "meaning": "职业发展",
+      "category": "工作主题表达",
+      "register": "neutral",
+      "level": "B2",
+      "example": "El desarrollo profesional requiere formación continua.",
+      "replaceablePattern": "desarrollo profesional + oración / complemento",
+      "memoryTip": "申请/观点常用",
+      "themes": [
+        "工作"
+      ]
+    },
+    {
+      "id": "phrase_045",
+      "expression": "ambiente laboral",
+      "meaning": "工作环境",
+      "category": "工作主题表达",
+      "register": "neutral",
+      "level": "B2",
+      "example": "Un buen ambiente laboral reduce el estrés.",
+      "replaceablePattern": "ambiente laboral + oración / complemento",
+      "memoryTip": "职场评价",
+      "themes": [
+        "工作"
+      ]
+    },
+    {
+      "id": "phrase_046",
+      "expression": "reducir la huella ecológica",
+      "meaning": "减少生态足迹",
+      "category": "环境主题表达",
+      "register": "neutral",
+      "level": "B2",
+      "example": "Usar transporte público ayuda a reducir la huella ecológica.",
+      "replaceablePattern": "reducir la huella ecológica + oración / complemento",
+      "memoryTip": "环境主题高分表达",
+      "themes": [
+        "环境"
+      ]
+    },
+    {
+      "id": "phrase_047",
+      "expression": "consumo responsable",
+      "meaning": "负责任消费",
+      "category": "环境主题表达",
+      "register": "neutral",
+      "level": "B2",
+      "example": "El consumo responsable no significa dejar de comprar.",
+      "replaceablePattern": "consumo responsable + oración / complemento",
+      "memoryTip": "消费环境交叉",
+      "themes": [
+        "环境"
+      ]
+    },
+    {
+      "id": "phrase_048",
+      "expression": "energías renovables",
+      "meaning": "可再生能源",
+      "category": "环境主题表达",
+      "register": "neutral",
+      "level": "B2",
+      "example": "Las energías renovables crean nuevas oportunidades.",
+      "replaceablePattern": "energías renovables + oración / complemento",
+      "memoryTip": "科技环境主题",
+      "themes": [
+        "环境"
+      ]
+    },
+    {
+      "id": "phrase_049",
+      "expression": "brecha digital",
+      "meaning": "数字鸿沟",
+      "category": "科技主题表达",
+      "register": "neutral",
+      "level": "B2",
+      "example": "La brecha digital afecta a las personas mayores.",
+      "replaceablePattern": "brecha digital + oración / complemento",
+      "memoryTip": "科技社会问题",
+      "themes": [
+        "科技"
+      ]
+    },
+    {
+      "id": "phrase_050",
+      "expression": "protección de datos",
+      "meaning": "数据保护",
+      "category": "科技主题表达",
+      "register": "neutral",
+      "level": "B2",
+      "example": "La protección de datos debe ser prioritaria.",
+      "replaceablePattern": "protección de datos + oración / complemento",
+      "memoryTip": "AI/网络主题",
+      "themes": [
+        "科技"
+      ]
+    },
+    {
+      "id": "phrase_051",
+      "expression": "uso responsable de la tecnología",
+      "meaning": "负责任地使用科技",
+      "category": "科技主题表达",
+      "register": "neutral",
+      "level": "B2",
+      "example": "El uso responsable de la tecnología empieza en la escuela.",
+      "replaceablePattern": "uso responsable de la tecnología + oración / complemento",
+      "memoryTip": "万能科技观点",
+      "themes": [
+        "科技"
+      ]
+    },
+    {
+      "id": "phrase_052",
+      "expression": "bienestar físico y mental",
+      "meaning": "身心健康",
+      "category": "健康主题表达",
+      "register": "neutral",
+      "level": "B2",
+      "example": "El deporte mejora el bienestar físico y mental.",
+      "replaceablePattern": "bienestar físico y mental + oración / complemento",
+      "memoryTip": "健康主题",
+      "themes": [
+        "健康"
+      ]
+    },
+    {
+      "id": "phrase_053",
+      "expression": "hábitos saludables",
+      "meaning": "健康习惯",
+      "category": "健康主题表达",
+      "register": "neutral",
+      "level": "B2",
+      "example": "Los hábitos saludables se aprenden desde la infancia.",
+      "replaceablePattern": "hábitos saludables + oración / complemento",
+      "memoryTip": "生活方式",
+      "themes": [
+        "健康"
+      ]
+    },
+    {
+      "id": "phrase_054",
+      "expression": "prevenir enfermedades",
+      "meaning": "预防疾病",
+      "category": "健康主题表达",
+      "register": "neutral",
+      "level": "B2",
+      "example": "Caminar a diario ayuda a prevenir enfermedades.",
+      "replaceablePattern": "prevenir enfermedades + oración / complemento",
+      "memoryTip": "健康建议",
+      "themes": [
+        "健康"
+      ]
+    },
+    {
+      "id": "phrase_055",
+      "expression": "relación calidad-precio",
+      "meaning": "性价比",
+      "category": "消费主题表达",
+      "register": "neutral",
+      "level": "B2",
+      "example": "La relación calidad-precio no siempre es clara.",
+      "replaceablePattern": "relación calidad-precio + oración / complemento",
+      "memoryTip": "消费评价",
+      "themes": [
+        "消费"
+      ]
+    },
+    {
+      "id": "phrase_056",
+      "expression": "servicio de atención al cliente",
+      "meaning": "客户服务",
+      "category": "消费主题表达",
+      "register": "neutral",
+      "level": "B2",
+      "example": "El servicio de atención al cliente debería responder con rapidez.",
+      "replaceablePattern": "servicio de atención al cliente + oración / complemento",
+      "memoryTip": "投诉信常用",
+      "themes": [
+        "消费"
+      ]
+    },
+    {
+      "id": "phrase_057",
+      "expression": "derechos del consumidor",
+      "meaning": "消费者权益",
+      "category": "消费主题表达",
+      "register": "neutral",
+      "level": "B2",
+      "example": "Los derechos del consumidor deben protegerse.",
+      "replaceablePattern": "derechos del consumidor + oración / complemento",
+      "memoryTip": "投诉/社会议题",
+      "themes": [
+        "消费"
+      ]
+    },
+    {
+      "id": "phrase_058",
+      "expression": "patrimonio cultural",
+      "meaning": "文化遗产",
+      "category": "文化旅游主题表达",
+      "register": "neutral",
+      "level": "B2",
+      "example": "El patrimonio cultural atrae visitantes y crea identidad.",
+      "replaceablePattern": "patrimonio cultural + oración / complemento",
+      "memoryTip": "旅游文化主题",
+      "themes": [
+        "文化旅游"
+      ]
+    },
+    {
+      "id": "phrase_059",
+      "expression": "turismo sostenible",
+      "meaning": "可持续旅游",
+      "category": "文化旅游主题表达",
+      "register": "neutral",
+      "level": "B2",
+      "example": "El turismo sostenible respeta la vida del barrio.",
+      "replaceablePattern": "turismo sostenible + oración / complemento",
+      "memoryTip": "旅游环境交叉",
+      "themes": [
+        "文化旅游"
+      ]
+    },
+    {
+      "id": "phrase_060",
+      "expression": "intercambio cultural",
+      "meaning": "文化交流",
+      "category": "文化旅游主题表达",
+      "register": "neutral",
+      "level": "B2",
+      "example": "El intercambio cultural favorece la tolerancia.",
+      "replaceablePattern": "intercambio cultural + oración / complemento",
+      "memoryTip": "教育/旅游主题",
+      "themes": [
+        "文化旅游"
+      ]
+    }
+  ]
+}

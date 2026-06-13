@@ -1,0 +1,337 @@
+{
+  "schemaVersion": "1.0-writing-study",
+  "generatedAt": "2026-06-12T09:37:04",
+  "lessons": [
+    {
+      "taskType": "正式邮件",
+      "taskTypeId": "correo_formal",
+      "spanishName": "Correo formal",
+      "examUse": "常见于写作 Tarea 1，也可用于投诉、申请、请求信息或建议。",
+      "typicalPromptFeatures": [
+        "请求信息",
+        "投诉",
+        "申请",
+        "建议",
+        "解释情况"
+      ],
+      "structure": [
+        "Saludo",
+        "Motivo",
+        "Contexto",
+        "Petición o propuesta",
+        "Despedida"
+      ],
+      "commonMistakes": [
+        "语气不够正式",
+        "没有明确回应所有要点",
+        "结尾缺少请求或期待回复"
+      ],
+      "highScoreTips": [
+        "使用礼貌条件式",
+        "段落清晰",
+        "目的句开门见山",
+        "结尾自然收束"
+      ],
+      "usefulSentences": [
+        "Me dirijo a usted para solicitar información sobre...",
+        "Le agradecería que pudiera indicarme...",
+        "Quedo a la espera de su respuesta."
+      ]
+    },
+    {
+      "taskType": "投诉信",
+      "taskTypeId": "correo_formal_reclamacion",
+      "spanishName": "Carta o correo de reclamación",
+      "examUse": "常见于 Tarea 1 或 Tarea 2 opción 2。",
+      "typicalPromptFeatures": [
+        "描述问题",
+        "说明影响",
+        "提出补偿或解决方案"
+      ],
+      "structure": [
+        "Saludo",
+        "Motivo de la reclamación",
+        "Detalles del problema",
+        "Consecuencias",
+        "Petición"
+      ],
+      "commonMistakes": [
+        "情绪化",
+        "只抱怨不提出诉求",
+        "缺少具体事实"
+      ],
+      "highScoreTips": [
+        "事实清楚",
+        "语气坚定但礼貌",
+        "明确提出可执行请求"
+      ],
+      "usefulSentences": [
+        "Me veo en la obligación de presentar una reclamación.",
+        "El problema me ocasionó varios inconvenientes.",
+        "Solicito que se adopten las medidas necesarias."
+      ]
+    },
+    {
+      "taskType": "申请信",
+      "taskTypeId": "solicitud",
+      "spanishName": "Solicitud",
+      "examUse": "用于申请课程、奖学金、活动名额、志愿项目。",
+      "typicalPromptFeatures": [
+        "介绍动机",
+        "说明优势",
+        "请求机会"
+      ],
+      "structure": [
+        "Saludo",
+        "Motivo",
+        "Perfil y experiencia",
+        "Interés",
+        "Petición final"
+      ],
+      "commonMistakes": [
+        "只说想参加，不说明适合原因",
+        "语气过于口语化"
+      ],
+      "highScoreTips": [
+        "用具体经历支撑申请",
+        "展示动机",
+        "礼貌请求答复"
+      ],
+      "usefulSentences": [
+        "Me gustaría presentar mi candidatura para...",
+        "Considero que mi experiencia puede aportar...",
+        "Agradecería que tuvieran en cuenta mi solicitud."
+      ]
+    },
+    {
+      "taskType": "建议信",
+      "taskTypeId": "correo_sugerencia",
+      "spanishName": "Correo de sugerencias",
+      "examUse": "用于课程、活动、公共服务或社区项目改进建议。",
+      "typicalPromptFeatures": [
+        "说明现状",
+        "提出建议",
+        "解释预期效果"
+      ],
+      "structure": [
+        "Motivo",
+        "Valoración inicial",
+        "Sugerencia 1",
+        "Sugerencia 2",
+        "Cierre"
+      ],
+      "commonMistakes": [
+        "建议太笼统",
+        "没有说明理由",
+        "忽略题目背景"
+      ],
+      "highScoreTips": [
+        "建议具体",
+        "使用 Sería conveniente que + subjuntivo",
+        "说明效果"
+      ],
+      "usefulSentences": [
+        "Sería conveniente que se ofrecieran más opciones.",
+        "Esta medida permitiría mejorar la organización.",
+        "Espero que mis sugerencias resulten útiles."
+      ]
+    },
+    {
+      "taskType": "非正式邮件",
+      "taskTypeId": "correo_informal",
+      "spanishName": "Correo informal",
+      "examUse": "用于朋友、同学之间的邀请、建议、解释、经验分享。",
+      "typicalPromptFeatures": [
+        "回应朋友",
+        "分享经历",
+        "提出建议"
+      ],
+      "structure": [
+        "Saludo cercano",
+        "Respuesta al mensaje",
+        "Desarrollo",
+        "Consejo o invitación",
+        "Cierre afectivo"
+      ],
+      "commonMistakes": [
+        "过于正式",
+        "内容展开不足",
+        "缺少自然互动感"
+      ],
+      "highScoreTips": [
+        "语气自然",
+        "连接词清楚",
+        "包含回应和新信息"
+      ],
+      "usefulSentences": [
+        "¡Qué alegría saber de ti!",
+        "Si yo estuviera en tu lugar, intentaría...",
+        "Ya me contarás qué decides."
+      ]
+    },
+    {
+      "taskType": "观点文章",
+      "taskTypeId": "articulo_opinion",
+      "spanishName": "Artículo de opinión",
+      "examUse": "常见于写作 Tarea 2 opción 1。",
+      "typicalPromptFeatures": [
+        "表达立场",
+        "比较优缺点",
+        "举例论证",
+        "总结观点"
+      ],
+      "structure": [
+        "Introducción",
+        "Tesis",
+        "Argumento 1",
+        "Argumento 2",
+        "Contraargumento",
+        "Conclusión"
+      ],
+      "commonMistakes": [
+        "只列观点不论证",
+        "连接词单一",
+        "没有结论"
+      ],
+      "highScoreTips": [
+        "立场明确",
+        "理由和例子配合",
+        "让步后强化观点"
+      ],
+      "usefulSentences": [
+        "Desde mi punto de vista,...",
+        "No se trata de..., sino de...",
+        "En definitiva,..."
+      ]
+    },
+    {
+      "taskType": "论坛评论",
+      "taskTypeId": "comentario_foro",
+      "spanishName": "Comentario en foro",
+      "examUse": "用于回应网友观点、表达同意或反对并补充理由。",
+      "typicalPromptFeatures": [
+        "回应他人观点",
+        "给出个人经验",
+        "提出建议"
+      ],
+      "structure": [
+        "Referencia al debate",
+        "Postura",
+        "Experiencia o ejemplo",
+        "Propuesta",
+        "Cierre abierto"
+      ],
+      "commonMistakes": [
+        "没有回应原帖",
+        "语气太像正式报告"
+      ],
+      "highScoreTips": [
+        "自然互动",
+        "适当使用 primera persona",
+        "结尾鼓励讨论"
+      ],
+      "usefulSentences": [
+        "Estoy de acuerdo en parte con lo que comentas.",
+        "En mi experiencia,...",
+        "Me gustaría saber qué opinan los demás."
+      ]
+    },
+    {
+      "taskType": "报告建议",
+      "taskTypeId": "informe_recomendacion",
+      "spanishName": "Informe con recomendaciones",
+      "examUse": "用于总结调查结果、提出改进建议。",
+      "typicalPromptFeatures": [
+        "描述数据或情况",
+        "分析问题",
+        "提出建议"
+      ],
+      "structure": [
+        "Objetivo",
+        "Observaciones",
+        "Problemas",
+        "Recomendaciones",
+        "Conclusión"
+      ],
+      "commonMistakes": [
+        "语气太主观",
+        "结构不清",
+        "建议没有依据"
+      ],
+      "highScoreTips": [
+        "标题清楚",
+        "使用无人称表达",
+        "建议对应问题"
+      ],
+      "usefulSentences": [
+        "El objetivo de este informe es...",
+        "Se observa que...",
+        "Se recomienda implementar..."
+      ]
+    },
+    {
+      "taskType": "对比选择类",
+      "taskTypeId": "comparacion_eleccion",
+      "spanishName": "Comparación y elección",
+      "examUse": "用于比较两种方案并选择其一。",
+      "typicalPromptFeatures": [
+        "比较优缺点",
+        "做出选择",
+        "说明理由"
+      ],
+      "structure": [
+        "Presentación de opciones",
+        "Ventajas",
+        "Inconvenientes",
+        "Elección",
+        "Justificación"
+      ],
+      "commonMistakes": [
+        "只写一边",
+        "没有明确选择"
+      ],
+      "highScoreTips": [
+        "两边都写",
+        "选择明确",
+        "理由有层次"
+      ],
+      "usefulSentences": [
+        "Ambas opciones presentan ventajas.",
+        "Sin embargo, me inclino por...",
+        "La razón principal es que..."
+      ]
+    },
+    {
+      "taskType": "问题解决类",
+      "taskTypeId": "problema_solucion",
+      "spanishName": "Problema y solución",
+      "examUse": "用于社会、教育、环境、服务类问题解决写作。",
+      "typicalPromptFeatures": [
+        "指出问题",
+        "分析原因",
+        "提出措施"
+      ],
+      "structure": [
+        "Situación",
+        "Causas",
+        "Consecuencias",
+        "Medidas",
+        "Conclusión"
+      ],
+      "commonMistakes": [
+        "问题和措施不对应",
+        "空泛表达过多"
+      ],
+      "highScoreTips": [
+        "问题具体化",
+        "措施可执行",
+        "说明预期效果"
+      ],
+      "usefulSentences": [
+        "Una de las causas principales es...",
+        "Para hacer frente a esta situación,...",
+        "Esta medida contribuiría a..."
+      ]
+    }
+  ]
+}

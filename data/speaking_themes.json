@@ -1,0 +1,641 @@
+{
+  "schemaVersion": "1.0-speaking-study",
+  "generatedAt": "2026-06-12T09:37:04",
+  "themes": [
+    {
+      "id": "sp_theme_001",
+      "theme": "presentación personal",
+      "chineseName": "个人介绍",
+      "usefulIdeas": [
+        "presentación personal puede influir mucho en la vida diaria.",
+        "Es importante buscar un equilibrio entre comodidad, responsabilidad y comunicación."
+      ],
+      "usefulVocabulary": [
+        "formación continua",
+        "habilidades comunicativas",
+        "convivencia",
+        "responsabilidad personal"
+      ],
+      "usefulSentences": [
+        "Desde mi experiencia, este tema no tiene una única solución.",
+        "Lo más importante es adaptar las medidas a la realidad de cada persona."
+      ],
+      "possibleQuestions": [
+        "¿Qué opina usted sobre presentación personal?",
+        "¿Cree que presentación personal es importante para los jóvenes?"
+      ],
+      "linkedTareas": [
+        1
+      ],
+      "modelItemIds": [
+        "speaking_md_tarea1_001",
+        "speaking_md_tarea1_002",
+        "speaking_md_tarea1_003",
+        "speaking_md_tarea1_004",
+        "speaking_md_tarea1_005",
+        "speaking_md_tarea1_006",
+        "speaking_md_tarea1_007",
+        "speaking_md_tarea1_008"
+      ]
+    },
+    {
+      "id": "sp_theme_002",
+      "theme": "educación",
+      "chineseName": "学习与大学生活",
+      "usefulIdeas": [
+        "educación puede influir mucho en la vida diaria.",
+        "Es importante buscar un equilibrio entre comodidad, responsabilidad y comunicación."
+      ],
+      "usefulVocabulary": [
+        "formación continua",
+        "habilidades comunicativas",
+        "convivencia",
+        "responsabilidad personal"
+      ],
+      "usefulSentences": [
+        "Desde mi experiencia, este tema no tiene una única solución.",
+        "Lo más importante es adaptar las medidas a la realidad de cada persona."
+      ],
+      "possibleQuestions": [
+        "¿Qué opina usted sobre educación?",
+        "¿Cree que educación es importante para los jóvenes?"
+      ],
+      "linkedTareas": [
+        1,
+        3,
+        5
+      ],
+      "modelItemIds": [
+        "speaking_md_tarea2_004",
+        "speaking_md_tarea2_005",
+        "speaking_md_tarea2_006",
+        "speaking_md_tarea2_010",
+        "speaking_md_tarea2_012",
+        "speaking_md_tarea2_013",
+        "speaking_md_tarea2_014",
+        "speaking_md_tarea2_016"
+      ]
+    },
+    {
+      "id": "sp_theme_003",
+      "theme": "aprendizaje de idiomas",
+      "chineseName": "语言学习",
+      "usefulIdeas": [
+        "aprendizaje de idiomas puede influir mucho en la vida diaria.",
+        "Es importante buscar un equilibrio entre comodidad, responsabilidad y comunicación."
+      ],
+      "usefulVocabulary": [
+        "formación continua",
+        "habilidades comunicativas",
+        "convivencia",
+        "responsabilidad personal"
+      ],
+      "usefulSentences": [
+        "Desde mi experiencia, este tema no tiene una única solución.",
+        "Lo más importante es adaptar las medidas a la realidad de cada persona."
+      ],
+      "possibleQuestions": [
+        "¿Qué opina usted sobre aprendizaje de idiomas?",
+        "¿Cree que aprendizaje de idiomas es importante para los jóvenes?"
+      ],
+      "linkedTareas": [
+        1,
+        3,
+        5
+      ],
+      "modelItemIds": []
+    },
+    {
+      "id": "sp_theme_004",
+      "theme": "trabajo",
+      "chineseName": "工作与职业",
+      "usefulIdeas": [
+        "trabajo puede influir mucho en la vida diaria.",
+        "Es importante buscar un equilibrio entre comodidad, responsabilidad y comunicación."
+      ],
+      "usefulVocabulary": [
+        "formación continua",
+        "habilidades comunicativas",
+        "convivencia",
+        "responsabilidad personal"
+      ],
+      "usefulSentences": [
+        "Desde mi experiencia, este tema no tiene una única solución.",
+        "Lo más importante es adaptar las medidas a la realidad de cada persona."
+      ],
+      "possibleQuestions": [
+        "¿Qué opina usted sobre trabajo?",
+        "¿Cree que trabajo es importante para los jóvenes?"
+      ],
+      "linkedTareas": [
+        3,
+        4,
+        5
+      ],
+      "modelItemIds": [
+        "speaking_md_tarea2_005",
+        "speaking_md_tarea2_007",
+        "speaking_md_tarea2_010",
+        "speaking_md_tarea2_011",
+        "speaking_md_tarea2_014",
+        "speaking_md_tarea3_003",
+        "speaking_md_tarea3_004",
+        "speaking_md_tarea3_006"
+      ]
+    },
+    {
+      "id": "sp_theme_005",
+      "theme": "familia y amigos",
+      "chineseName": "家庭与朋友",
+      "usefulIdeas": [
+        "familia y amigos puede influir mucho en la vida diaria.",
+        "Es importante buscar un equilibrio entre comodidad, responsabilidad y comunicación."
+      ],
+      "usefulVocabulary": [
+        "formación continua",
+        "habilidades comunicativas",
+        "convivencia",
+        "responsabilidad personal"
+      ],
+      "usefulSentences": [
+        "Desde mi experiencia, este tema no tiene una única solución.",
+        "Lo más importante es adaptar las medidas a la realidad de cada persona."
+      ],
+      "possibleQuestions": [
+        "¿Qué opina usted sobre familia y amigos?",
+        "¿Cree que familia y amigos es importante para los jóvenes?"
+      ],
+      "linkedTareas": [
+        1,
+        2,
+        4
+      ],
+      "modelItemIds": [
+        "speaking_md_tarea2_001",
+        "speaking_md_tarea2_002",
+        "speaking_md_tarea2_003",
+        "speaking_md_tarea2_004",
+        "speaking_md_tarea2_008",
+        "speaking_md_tarea2_016",
+        "speaking_md_tarea3_002",
+        "speaking_md_tarea3_005"
+      ]
+    },
+    {
+      "id": "sp_theme_006",
+      "theme": "viajes y cultura",
+      "chineseName": "旅行与文化",
+      "usefulIdeas": [
+        "viajes y cultura puede influir mucho en la vida diaria.",
+        "Es importante buscar un equilibrio entre comodidad, responsabilidad y comunicación."
+      ],
+      "usefulVocabulary": [
+        "formación continua",
+        "habilidades comunicativas",
+        "convivencia",
+        "responsabilidad personal"
+      ],
+      "usefulSentences": [
+        "Desde mi experiencia, este tema no tiene una única solución.",
+        "Lo más importante es adaptar las medidas a la realidad de cada persona."
+      ],
+      "possibleQuestions": [
+        "¿Qué opina usted sobre viajes y cultura?",
+        "¿Cree que viajes y cultura es importante para los jóvenes?"
+      ],
+      "linkedTareas": [
+        1,
+        2,
+        5
+      ],
+      "modelItemIds": [
+        "speaking_md_tarea3_002",
+        "speaking_md_tarea3_007",
+        "speaking_md_tarea3_008",
+        "speaking_md_tarea3_011",
+        "speaking_md_tarea3_027",
+        "speaking_md_tarea3_043",
+        "speaking_md_tarea3_045",
+        "speaking_md_tarea4_009"
+      ]
+    },
+    {
+      "id": "sp_theme_007",
+      "theme": "vida urbana",
+      "chineseName": "城市生活",
+      "usefulIdeas": [
+        "vida urbana puede influir mucho en la vida diaria.",
+        "Es importante buscar un equilibrio entre comodidad, responsabilidad y comunicación."
+      ],
+      "usefulVocabulary": [
+        "formación continua",
+        "habilidades comunicativas",
+        "convivencia",
+        "responsabilidad personal"
+      ],
+      "usefulSentences": [
+        "Desde mi experiencia, este tema no tiene una única solución.",
+        "Lo más importante es adaptar las medidas a la realidad de cada persona."
+      ],
+      "possibleQuestions": [
+        "¿Qué opina usted sobre vida urbana?",
+        "¿Cree que vida urbana es importante para los jóvenes?"
+      ],
+      "linkedTareas": [
+        2,
+        5
+      ],
+      "modelItemIds": [
+        "speaking_md_tarea2_013",
+        "speaking_md_tarea2_015",
+        "speaking_md_tarea2_017",
+        "speaking_md_tarea3_008",
+        "speaking_md_tarea3_026",
+        "speaking_md_tarea3_031",
+        "speaking_md_tarea3_036",
+        "speaking_md_tarea3_037"
+      ]
+    },
+    {
+      "id": "sp_theme_008",
+      "theme": "transporte",
+      "chineseName": "交通",
+      "usefulIdeas": [
+        "transporte puede influir mucho en la vida diaria.",
+        "Es importante buscar un equilibrio entre comodidad, responsabilidad y comunicación."
+      ],
+      "usefulVocabulary": [
+        "formación continua",
+        "habilidades comunicativas",
+        "convivencia",
+        "responsabilidad personal"
+      ],
+      "usefulSentences": [
+        "Desde mi experiencia, este tema no tiene una única solución.",
+        "Lo más importante es adaptar las medidas a la realidad de cada persona."
+      ],
+      "possibleQuestions": [
+        "¿Qué opina usted sobre transporte?",
+        "¿Cree que transporte es importante para los jóvenes?"
+      ],
+      "linkedTareas": [
+        2,
+        4,
+        5
+      ],
+      "modelItemIds": []
+    },
+    {
+      "id": "sp_theme_009",
+      "theme": "salud y deporte",
+      "chineseName": "健康与运动",
+      "usefulIdeas": [
+        "salud y deporte puede influir mucho en la vida diaria.",
+        "Es importante buscar un equilibrio entre comodidad, responsabilidad y comunicación."
+      ],
+      "usefulVocabulary": [
+        "formación continua",
+        "habilidades comunicativas",
+        "convivencia",
+        "responsabilidad personal"
+      ],
+      "usefulSentences": [
+        "Desde mi experiencia, este tema no tiene una única solución.",
+        "Lo más importante es adaptar las medidas a la realidad de cada persona."
+      ],
+      "possibleQuestions": [
+        "¿Qué opina usted sobre salud y deporte?",
+        "¿Cree que salud y deporte es importante para los jóvenes?"
+      ],
+      "linkedTareas": [
+        2,
+        3,
+        5
+      ],
+      "modelItemIds": [
+        "speaking_md_tarea2_012",
+        "speaking_md_tarea3_001",
+        "speaking_md_tarea3_003",
+        "speaking_md_tarea3_004",
+        "speaking_md_tarea3_005",
+        "speaking_md_tarea3_006",
+        "speaking_md_tarea3_007",
+        "speaking_md_tarea3_009"
+      ]
+    },
+    {
+      "id": "sp_theme_010",
+      "theme": "alimentación",
+      "chineseName": "饮食",
+      "usefulIdeas": [
+        "alimentación puede influir mucho en la vida diaria.",
+        "Es importante buscar un equilibrio entre comodidad, responsabilidad y comunicación."
+      ],
+      "usefulVocabulary": [
+        "formación continua",
+        "habilidades comunicativas",
+        "convivencia",
+        "responsabilidad personal"
+      ],
+      "usefulSentences": [
+        "Desde mi experiencia, este tema no tiene una única solución.",
+        "Lo más importante es adaptar las medidas a la realidad de cada persona."
+      ],
+      "possibleQuestions": [
+        "¿Qué opina usted sobre alimentación?",
+        "¿Cree que alimentación es importante para los jóvenes?"
+      ],
+      "linkedTareas": [
+        1,
+        2,
+        5
+      ],
+      "modelItemIds": []
+    },
+    {
+      "id": "sp_theme_011",
+      "theme": "tecnología y redes sociales",
+      "chineseName": "科技与社交媒体",
+      "usefulIdeas": [
+        "tecnología y redes sociales puede influir mucho en la vida diaria.",
+        "Es importante buscar un equilibrio entre comodidad, responsabilidad y comunicación."
+      ],
+      "usefulVocabulary": [
+        "formación continua",
+        "habilidades comunicativas",
+        "convivencia",
+        "responsabilidad personal"
+      ],
+      "usefulSentences": [
+        "Desde mi experiencia, este tema no tiene una única solución.",
+        "Lo más importante es adaptar las medidas a la realidad de cada persona."
+      ],
+      "possibleQuestions": [
+        "¿Qué opina usted sobre tecnología y redes sociales?",
+        "¿Cree que tecnología y redes sociales es importante para los jóvenes?"
+      ],
+      "linkedTareas": [
+        3,
+        5
+      ],
+      "modelItemIds": [
+        "speaking_md_tarea2_009",
+        "speaking_md_tarea2_011",
+        "speaking_md_tarea2_014",
+        "speaking_md_tarea2_016",
+        "speaking_md_tarea3_023",
+        "speaking_md_tarea3_040",
+        "speaking_md_tarea3_042",
+        "speaking_md_tarea3_044"
+      ]
+    },
+    {
+      "id": "sp_theme_012",
+      "theme": "medio ambiente",
+      "chineseName": "环境保护",
+      "usefulIdeas": [
+        "medio ambiente puede influir mucho en la vida diaria.",
+        "Es importante buscar un equilibrio entre comodidad, responsabilidad y comunicación."
+      ],
+      "usefulVocabulary": [
+        "formación continua",
+        "habilidades comunicativas",
+        "convivencia",
+        "responsabilidad personal"
+      ],
+      "usefulSentences": [
+        "Desde mi experiencia, este tema no tiene una única solución.",
+        "Lo más importante es adaptar las medidas a la realidad de cada persona."
+      ],
+      "possibleQuestions": [
+        "¿Qué opina usted sobre medio ambiente?",
+        "¿Cree que medio ambiente es importante para los jóvenes?"
+      ],
+      "linkedTareas": [
+        5
+      ],
+      "modelItemIds": [
+        "speaking_md_tarea2_012",
+        "speaking_md_tarea4_019",
+        "speaking_md_tarea4_020",
+        "speaking_md_tarea4_021",
+        "speaking_md_tarea4_022",
+        "speaking_md_tarea4_024",
+        "speaking_md_tarea4_025",
+        "speaking_md_tarea4_027"
+      ]
+    },
+    {
+      "id": "sp_theme_013",
+      "theme": "consumo y servicios",
+      "chineseName": "消费与服务",
+      "usefulIdeas": [
+        "consumo y servicios puede influir mucho en la vida diaria.",
+        "Es importante buscar un equilibrio entre comodidad, responsabilidad y comunicación."
+      ],
+      "usefulVocabulary": [
+        "formación continua",
+        "habilidades comunicativas",
+        "convivencia",
+        "responsabilidad personal"
+      ],
+      "usefulSentences": [
+        "Desde mi experiencia, este tema no tiene una única solución.",
+        "Lo más importante es adaptar las medidas a la realidad de cada persona."
+      ],
+      "possibleQuestions": [
+        "¿Qué opina usted sobre consumo y servicios?",
+        "¿Cree que consumo y servicios es importante para los jóvenes?"
+      ],
+      "linkedTareas": [
+        3,
+        4
+      ],
+      "modelItemIds": [
+        "speaking_md_tarea2_015",
+        "speaking_md_tarea2_017",
+        "speaking_md_tarea3_002",
+        "speaking_md_tarea3_008",
+        "speaking_md_tarea3_010",
+        "speaking_md_tarea3_023",
+        "speaking_md_tarea3_024",
+        "speaking_md_tarea3_026"
+      ]
+    },
+    {
+      "id": "sp_theme_014",
+      "theme": "vivienda y comunidad",
+      "chineseName": "住房与社区",
+      "usefulIdeas": [
+        "vivienda y comunidad puede influir mucho en la vida diaria.",
+        "Es importante buscar un equilibrio entre comodidad, responsabilidad y comunicación."
+      ],
+      "usefulVocabulary": [
+        "formación continua",
+        "habilidades comunicativas",
+        "convivencia",
+        "responsabilidad personal"
+      ],
+      "usefulSentences": [
+        "Desde mi experiencia, este tema no tiene una única solución.",
+        "Lo más importante es adaptar las medidas a la realidad de cada persona."
+      ],
+      "possibleQuestions": [
+        "¿Qué opina usted sobre vivienda y comunidad?",
+        "¿Cree que vivienda y comunidad es importante para los jóvenes?"
+      ],
+      "linkedTareas": [
+        2,
+        5
+      ],
+      "modelItemIds": []
+    },
+    {
+      "id": "sp_theme_015",
+      "theme": "voluntariado",
+      "chineseName": "志愿活动",
+      "usefulIdeas": [
+        "voluntariado puede influir mucho en la vida diaria.",
+        "Es importante buscar un equilibrio entre comodidad, responsabilidad y comunicación."
+      ],
+      "usefulVocabulary": [
+        "formación continua",
+        "habilidades comunicativas",
+        "convivencia",
+        "responsabilidad personal"
+      ],
+      "usefulSentences": [
+        "Desde mi experiencia, este tema no tiene una única solución.",
+        "Lo más importante es adaptar las medidas a la realidad de cada persona."
+      ],
+      "possibleQuestions": [
+        "¿Qué opina usted sobre voluntariado?",
+        "¿Cree que voluntariado es importante para los jóvenes?"
+      ],
+      "linkedTareas": [
+        3,
+        5
+      ],
+      "modelItemIds": []
+    },
+    {
+      "id": "sp_theme_016",
+      "theme": "gestión del tiempo",
+      "chineseName": "时间管理",
+      "usefulIdeas": [
+        "gestión del tiempo puede influir mucho en la vida diaria.",
+        "Es importante buscar un equilibrio entre comodidad, responsabilidad y comunicación."
+      ],
+      "usefulVocabulary": [
+        "formación continua",
+        "habilidades comunicativas",
+        "convivencia",
+        "responsabilidad personal"
+      ],
+      "usefulSentences": [
+        "Desde mi experiencia, este tema no tiene una única solución.",
+        "Lo más importante es adaptar las medidas a la realidad de cada persona."
+      ],
+      "possibleQuestions": [
+        "¿Qué opina usted sobre gestión del tiempo?",
+        "¿Cree que gestión del tiempo es importante para los jóvenes?"
+      ],
+      "linkedTareas": [
+        1,
+        3
+      ],
+      "modelItemIds": []
+    },
+    {
+      "id": "sp_theme_017",
+      "theme": "planes de futuro",
+      "chineseName": "未来计划",
+      "usefulIdeas": [
+        "planes de futuro puede influir mucho en la vida diaria.",
+        "Es importante buscar un equilibrio entre comodidad, responsabilidad y comunicación."
+      ],
+      "usefulVocabulary": [
+        "formación continua",
+        "habilidades comunicativas",
+        "convivencia",
+        "responsabilidad personal"
+      ],
+      "usefulSentences": [
+        "Desde mi experiencia, este tema no tiene una única solución.",
+        "Lo más importante es adaptar las medidas a la realidad de cada persona."
+      ],
+      "possibleQuestions": [
+        "¿Qué opina usted sobre planes de futuro?",
+        "¿Cree que planes de futuro es importante para los jóvenes?"
+      ],
+      "linkedTareas": [
+        1,
+        5
+      ],
+      "modelItemIds": []
+    },
+    {
+      "id": "sp_theme_018",
+      "theme": "problemas sociales",
+      "chineseName": "社会问题",
+      "usefulIdeas": [
+        "problemas sociales puede influir mucho en la vida diaria.",
+        "Es importante buscar un equilibrio entre comodidad, responsabilidad y comunicación."
+      ],
+      "usefulVocabulary": [
+        "formación continua",
+        "habilidades comunicativas",
+        "convivencia",
+        "responsabilidad personal"
+      ],
+      "usefulSentences": [
+        "Desde mi experiencia, este tema no tiene una única solución.",
+        "Lo más importante es adaptar las medidas a la realidad de cada persona."
+      ],
+      "possibleQuestions": [
+        "¿Qué opina usted sobre problemas sociales?",
+        "¿Cree que problemas sociales es importante para los jóvenes?"
+      ],
+      "linkedTareas": [
+        5
+      ],
+      "modelItemIds": [
+        "speaking_exam_set_07_speaking_tarea_5",
+        "speaking_exam_set_09_speaking_tarea_5",
+        "speaking_exam_set_11_speaking_tarea_5",
+        "speaking_exam_set_12_speaking_tarea_5",
+        "speaking_exam_set_13_speaking_tarea_5",
+        "speaking_exam_set_14_speaking_tarea_5"
+      ]
+    },
+    {
+      "id": "sp_theme_019",
+      "theme": "interculturalidad",
+      "chineseName": "跨文化交流",
+      "usefulIdeas": [
+        "interculturalidad puede influir mucho en la vida diaria.",
+        "Es importante buscar un equilibrio entre comodidad, responsabilidad y comunicación."
+      ],
+      "usefulVocabulary": [
+        "formación continua",
+        "habilidades comunicativas",
+        "convivencia",
+        "responsabilidad personal"
+      ],
+      "usefulSentences": [
+        "Desde mi experiencia, este tema no tiene una única solución.",
+        "Lo más importante es adaptar las medidas a la realidad de cada persona."
+      ],
+      "possibleQuestions": [
+        "¿Qué opina usted sobre interculturalidad?",
+        "¿Cree que interculturalidad es importante para los jóvenes?"
+      ],
+      "linkedTareas": [
+        1,
+        3,
+        5
+      ],
+      "modelItemIds": []
+    }
+  ]
+}

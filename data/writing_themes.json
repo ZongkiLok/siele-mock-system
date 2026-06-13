@@ -1,0 +1,425 @@
+{
+  "schemaVersion": "1.0-writing-study",
+  "generatedAt": "2026-06-12T09:37:04",
+  "themes": [
+    {
+      "id": "theme_educación",
+      "theme": "educación",
+      "chineseName": "教育与大学生活",
+      "usefulIdeas": [
+        "线上学习提高灵活性",
+        "面对面交流仍然重要"
+      ],
+      "usefulVocabulary": [
+        "aprendizaje autónomo",
+        "formación continua"
+      ],
+      "usefulArguments": [
+        "La educación no solo transmite conocimientos, sino que también desarrolla la capacidad crítica."
+      ],
+      "possiblePrompts": [
+        "¿Crees que 教育与大学生活 debería recibir más atención en la sociedad actual?",
+        "Escriba un texto sobre las ventajas y riesgos relacionados con 教育与大学生活."
+      ],
+      "modelEssayIds": [
+        "writing_model_set_01_writing_tarea_1",
+        "writing_model_set_02_writing_tarea_1",
+        "writing_model_set_02_writing_tarea_2",
+        "writing_model_set_03_writing_tarea_1",
+        "writing_model_set_03_writing_tarea_2"
+      ]
+    },
+    {
+      "id": "theme_trabajo",
+      "theme": "trabajo",
+      "chineseName": "工作与职业发展",
+      "usefulIdeas": [
+        "远程工作提高灵活性",
+        "团队沟通仍然重要"
+      ],
+      "usefulVocabulary": [
+        "conciliación laboral",
+        "desarrollo profesional"
+      ],
+      "usefulArguments": [
+        "Un buen empleo debe combinar productividad, aprendizaje y bienestar."
+      ],
+      "possiblePrompts": [
+        "¿Crees que 工作与职业发展 debería recibir más atención en la sociedad actual?",
+        "Escriba un texto sobre las ventajas y riesgos relacionados con 工作与职业发展."
+      ],
+      "modelEssayIds": [
+        "writing_model_set_04_writing_tarea_1",
+        "writing_model_set_04_writing_tarea_2"
+      ]
+    },
+    {
+      "id": "theme_tecnología",
+      "theme": "tecnología",
+      "chineseName": "科技与人工智能",
+      "usefulIdeas": [
+        "技术提高效率",
+        "数据保护不可忽视"
+      ],
+      "usefulVocabulary": [
+        "brecha digital",
+        "protección de datos"
+      ],
+      "usefulArguments": [
+        "La tecnología debe estar al servicio de las personas, no sustituir su criterio."
+      ],
+      "possiblePrompts": [
+        "¿Crees que 科技与人工智能 debería recibir más atención en la sociedad actual?",
+        "Escriba un texto sobre las ventajas y riesgos relacionados con 科技与人工智能."
+      ],
+      "modelEssayIds": [
+        "writing_model_set_01_writing_tarea_2",
+        "writing_model_set_02_writing_tarea_2",
+        "writing_model_set_03_writing_tarea_2",
+        "writing_model_set_04_writing_tarea_2",
+        "writing_model_set_05_writing_tarea_2",
+        "writing_model_set_06_writing_tarea_2"
+      ]
+    },
+    {
+      "id": "theme_redes_sociales",
+      "theme": "redes_sociales",
+      "chineseName": "网络与社交媒体",
+      "usefulIdeas": [
+        "社交媒体便于交流",
+        "过度使用影响注意力"
+      ],
+      "usefulVocabulary": [
+        "privacidad digital",
+        "desinformación"
+      ],
+      "usefulArguments": [
+        "Las redes sociales requieren un uso crítico y responsable."
+      ],
+      "possiblePrompts": [
+        "¿Crees que 网络与社交媒体 debería recibir más atención en la sociedad actual?",
+        "Escriba un texto sobre las ventajas y riesgos relacionados con 网络与社交媒体."
+      ],
+      "modelEssayIds": []
+    },
+    {
+      "id": "theme_medioambiente",
+      "theme": "medioambiente",
+      "chineseName": "环境保护",
+      "usefulIdeas": [
+        "个人习惯有影响",
+        "政策更能推动改变"
+      ],
+      "usefulVocabulary": [
+        "consumo responsable",
+        "huella ecológica"
+      ],
+      "usefulArguments": [
+        "La protección ambiental exige responsabilidad individual y decisiones públicas."
+      ],
+      "possiblePrompts": [
+        "¿Crees que 环境保护 debería recibir más atención en la sociedad actual?",
+        "Escriba un texto sobre las ventajas y riesgos relacionados con 环境保护."
+      ],
+      "modelEssayIds": [
+        "writing_model_set_01_writing_tarea_2",
+        "writing_model_set_15_writing_tarea_1",
+        "writing_model_set_15_writing_tarea_2"
+      ]
+    },
+    {
+      "id": "theme_ciudad",
+      "theme": "ciudad",
+      "chineseName": "城市生活",
+      "usefulIdeas": [
+        "公共空间影响生活质量",
+        "市民参与提升治理"
+      ],
+      "usefulVocabulary": [
+        "convivencia ciudadana",
+        "espacio público"
+      ],
+      "usefulArguments": [
+        "Una ciudad habitable debe escuchar a quienes viven en ella."
+      ],
+      "possiblePrompts": [
+        "¿Crees que 城市生活 debería recibir más atención en la sociedad actual?",
+        "Escriba un texto sobre las ventajas y riesgos relacionados con 城市生活."
+      ],
+      "modelEssayIds": [
+        "writing_model_set_01_writing_tarea_2",
+        "writing_model_set_03_writing_tarea_2",
+        "writing_model_set_04_writing_tarea_2",
+        "writing_model_set_05_writing_tarea_2",
+        "writing_model_set_06_writing_tarea_2",
+        "writing_model_set_07_writing_tarea_2"
+      ]
+    },
+    {
+      "id": "theme_turismo",
+      "theme": "turismo",
+      "chineseName": "旅游与文化",
+      "usefulIdeas": [
+        "旅游创造收入",
+        "过度旅游影响居民"
+      ],
+      "usefulVocabulary": [
+        "turismo sostenible",
+        "patrimonio cultural"
+      ],
+      "usefulArguments": [
+        "El turismo sostenible busca equilibrio entre visitantes y residentes."
+      ],
+      "possiblePrompts": [
+        "¿Crees que 旅游与文化 debería recibir más atención en la sociedad actual?",
+        "Escriba un texto sobre las ventajas y riesgos relacionados con 旅游与文化."
+      ],
+      "modelEssayIds": [
+        "writing_model_set_02_writing_tarea_1",
+        "writing_model_set_05_writing_tarea_1",
+        "writing_model_set_05_writing_tarea_2"
+      ]
+    },
+    {
+      "id": "theme_salud",
+      "theme": "salud",
+      "chineseName": "健康与运动",
+      "usefulIdeas": [
+        "运动改善身心健康",
+        "压力管理同样重要"
+      ],
+      "usefulVocabulary": [
+        "bienestar físico y mental",
+        "hábitos saludables"
+      ],
+      "usefulArguments": [
+        "La salud no depende solo de hospitales, sino también de hábitos cotidianos."
+      ],
+      "possiblePrompts": [
+        "¿Crees que 健康与运动 debería recibir más atención en la sociedad actual?",
+        "Escriba un texto sobre las ventajas y riesgos relacionados con 健康与运动."
+      ],
+      "modelEssayIds": [
+        "writing_model_set_06_writing_tarea_1",
+        "writing_model_set_06_writing_tarea_2"
+      ]
+    },
+    {
+      "id": "theme_consumo",
+      "theme": "consumo",
+      "chineseName": "消费与服务投诉",
+      "usefulIdeas": [
+        "消费者需要信息透明",
+        "投诉应礼貌具体"
+      ],
+      "usefulVocabulary": [
+        "derechos del consumidor",
+        "servicio de atención al cliente"
+      ],
+      "usefulArguments": [
+        "Un consumo responsable empieza por conocer los propios derechos."
+      ],
+      "possiblePrompts": [
+        "¿Crees que 消费与服务投诉 debería recibir más atención en la sociedad actual?",
+        "Escriba un texto sobre las ventajas y riesgos relacionados con 消费与服务投诉."
+      ],
+      "modelEssayIds": []
+    },
+    {
+      "id": "theme_transporte",
+      "theme": "transporte",
+      "chineseName": "公共交通",
+      "usefulIdeas": [
+        "公共交通减少污染",
+        "服务频率影响使用"
+      ],
+      "usefulVocabulary": [
+        "movilidad urbana",
+        "transporte público"
+      ],
+      "usefulArguments": [
+        "El transporte público solo será atractivo si resulta fiable y accesible."
+      ],
+      "possiblePrompts": [
+        "¿Crees que 公共交通 debería recibir más atención en la sociedad actual?",
+        "Escriba un texto sobre las ventajas y riesgos relacionados con 公共交通."
+      ],
+      "modelEssayIds": []
+    },
+    {
+      "id": "theme_vivienda",
+      "theme": "vivienda",
+      "chineseName": "住房与社区",
+      "usefulIdeas": [
+        "住房成本影响青年生活",
+        "社区关系提供支持"
+      ],
+      "usefulVocabulary": [
+        "alquiler asequible",
+        "vida comunitaria"
+      ],
+      "usefulArguments": [
+        "La vivienda es también una cuestión de integración social."
+      ],
+      "possiblePrompts": [
+        "¿Crees que 住房与社区 debería recibir más atención en la sociedad actual?",
+        "Escriba un texto sobre las ventajas y riesgos relacionados con 住房与社区."
+      ],
+      "modelEssayIds": []
+    },
+    {
+      "id": "theme_voluntariado",
+      "theme": "voluntariado",
+      "chineseName": "志愿活动",
+      "usefulIdeas": [
+        "志愿服务培养责任感",
+        "需要专业协调"
+      ],
+      "usefulVocabulary": [
+        "participación social",
+        "solidaridad"
+      ],
+      "usefulArguments": [
+        "El voluntariado funciona mejor cuando responde a necesidades reales."
+      ],
+      "possiblePrompts": [
+        "¿Crees que 志愿活动 debería recibir más atención en la sociedad actual?",
+        "Escriba un texto sobre las ventajas y riesgos relacionados con 志愿活动."
+      ],
+      "modelEssayIds": [
+        "writing_model_set_01_writing_tarea_1",
+        "writing_model_set_03_writing_tarea_1",
+        "writing_model_set_04_writing_tarea_1",
+        "writing_model_set_05_writing_tarea_1",
+        "writing_model_set_06_writing_tarea_1",
+        "writing_model_set_07_writing_tarea_1"
+      ]
+    },
+    {
+      "id": "theme_idiomas",
+      "theme": "idiomas",
+      "chineseName": "语言学习",
+      "usefulIdeas": [
+        "语言学习需要持续练习",
+        "交流环境很重要"
+      ],
+      "usefulVocabulary": [
+        "competencia comunicativa",
+        "inmersión lingüística"
+      ],
+      "usefulArguments": [
+        "Aprender una lengua significa aprender a participar en otra cultura."
+      ],
+      "possiblePrompts": [
+        "¿Crees que 语言学习 debería recibir más atención en la sociedad actual?",
+        "Escriba un texto sobre las ventajas y riesgos relacionados con 语言学习."
+      ],
+      "modelEssayIds": []
+    },
+    {
+      "id": "theme_interculturalidad",
+      "theme": "interculturalidad",
+      "chineseName": "跨文化交流",
+      "usefulIdeas": [
+        "交流减少偏见",
+        "差异需要尊重"
+      ],
+      "usefulVocabulary": [
+        "intercambio cultural",
+        "diversidad"
+      ],
+      "usefulArguments": [
+        "La diversidad cultural enriquece si existe diálogo."
+      ],
+      "possiblePrompts": [
+        "¿Crees que 跨文化交流 debería recibir más atención en la sociedad actual?",
+        "Escriba un texto sobre las ventajas y riesgos relacionados con 跨文化交流."
+      ],
+      "modelEssayIds": []
+    },
+    {
+      "id": "theme_juventud",
+      "theme": "juventud",
+      "chineseName": "青年问题",
+      "usefulIdeas": [
+        "青年需要机会",
+        "心理压力不应被忽视"
+      ],
+      "usefulVocabulary": [
+        "oportunidades laborales",
+        "salud mental"
+      ],
+      "usefulArguments": [
+        "Las políticas para jóvenes deben escuchar sus experiencias reales."
+      ],
+      "possiblePrompts": [
+        "¿Crees que 青年问题 debería recibir más atención en la sociedad actual?",
+        "Escriba un texto sobre las ventajas y riesgos relacionados con 青年问题."
+      ],
+      "modelEssayIds": []
+    },
+    {
+      "id": "theme_familia",
+      "theme": "familia",
+      "chineseName": "家庭与代际关系",
+      "usefulIdeas": [
+        "代际沟通需要耐心",
+        "家庭支持影响成长"
+      ],
+      "usefulVocabulary": [
+        "relaciones intergeneracionales",
+        "apoyo familiar"
+      ],
+      "usefulArguments": [
+        "La familia cambia, pero sigue siendo una red de apoyo esencial."
+      ],
+      "possiblePrompts": [
+        "¿Crees que 家庭与代际关系 debería recibir más atención en la sociedad actual?",
+        "Escriba un texto sobre las ventajas y riesgos relacionados con 家庭与代际关系."
+      ],
+      "modelEssayIds": []
+    },
+    {
+      "id": "theme_tiempo",
+      "theme": "tiempo",
+      "chineseName": "时间管理",
+      "usefulIdeas": [
+        "计划提高效率",
+        "休息也有价值"
+      ],
+      "usefulVocabulary": [
+        "gestión del tiempo",
+        "priorizar tareas"
+      ],
+      "usefulArguments": [
+        "Gestionar bien el tiempo implica distinguir lo urgente de lo importante."
+      ],
+      "possiblePrompts": [
+        "¿Crees que 时间管理 debería recibir más atención en la sociedad actual?",
+        "Escriba un texto sobre las ventajas y riesgos relacionados con 时间管理."
+      ],
+      "modelEssayIds": []
+    },
+    {
+      "id": "theme_teletrabajo",
+      "theme": "teletrabajo",
+      "chineseName": "远程学习和远程工作",
+      "usefulIdeas": [
+        "远程模式节省时间",
+        "隔离感需要管理"
+      ],
+      "usefulVocabulary": [
+        "trabajo híbrido",
+        "aprendizaje en línea"
+      ],
+      "usefulArguments": [
+        "La flexibilidad solo funciona si va acompañada de organización."
+      ],
+      "possiblePrompts": [
+        "¿Crees que 远程学习和远程工作 debería recibir más atención en la sociedad actual?",
+        "Escriba un texto sobre las ventajas y riesgos relacionados con 远程学习和远程工作."
+      ],
+      "modelEssayIds": []
+    }
+  ]
+}

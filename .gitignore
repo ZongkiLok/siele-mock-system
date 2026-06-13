@@ -1,0 +1,68 @@
+# System files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Dependencies
+node_modules/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Private user data — recordings
+recordings/*
+!recordings/.gitkeep
+
+# Backups (old data snapshots)
+backups/
+data/backup/
+data/backup_before_15_sets/
+data/backup_before_strict_38_32/
+data/backup_before_writing_study/
+
+# Copyrighted SIELE exam audio materials (ALL audio files)
+assets/audio/
+
+# Copyrighted SIELE exam documents (PDF, Word, etc.)
+assets/documents/
+
+# Copyrighted SIELE speaking Tarea 2 reference images
+assets/speaking/images/*
+!assets/speaking/images/.gitkeep
+
+# Copyrighted / personal images (exam screenshots, personal photos, etc.)
+assets/images/*
+!assets/images/.gitkeep
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+*.token
+
+# IDE / Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OneDrive / Obsidian / Private materials
+OneDrive/
+zkobsidian/
+source_materials/
+raw_materials/
+private_materials/
+
+# Old versions
+*.old/
+*-old/
