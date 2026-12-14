@@ -141,40 +141,18 @@
       this.note.textContent = `真实音频。播放次数 ${this.playCount}/${this.limit || "不限"}。${this.limit && this.playCount >= this.limit && audio.paused ? "已达到本题播放上限。" : "可暂停继续，重新开始会计入次数。"}`;
     }
 
-    pickSpanishVoice() {
-      const synth = window.speechSynthesis;
-      if (!synth) return null;
-      const voices = synth.getVoices ? synth.getVoices().filter(v=>v.localService) : [];
-      const preferred = [this.item.ttsLang || "es-ES", "es-ES", "es-MX", "es-US"];
-      for (const lang of preferred) {
-        const exact = voices.find((voice) => voice.lang === lang);
-        if (exact) return exact;
-      }
-      return voices.find((voice) => String(voice.lang || "").toLowerCase().startsWith("es")) || null;
-    }
-
     playTts(forceReplay) {
-      if (!("speechSynthesis" in window) || !window.SpeechSynthesisUtterance) {
-        this.note.textContent = "当前浏览器不支持 Web Speech API。请使用 Chrome、Edge 或 Safari 新版本。";
-        return;
-      }
       if (!this.item.ttsText) {
         this.note.textContent = "缺少 TTS 文本，无法朗读。";
         return;
       }
       if (!forceReplay && this.ttsState === "playing") return;
-      if (window.speechSynthesis.speaking || window.speechSynthesis.pending || window.speechSynthesis.paused) {
-        window.speechSynthesis.cancel();
-      }
       if (!this.canStartPlayback()) return;
 
-      const utterance = new SpeechSynthesisUtterance(this.item.ttsText.replace(/^(Laura|Diego|Persona [1-4]|Ana|Periodista): /gm,""));
+      const utterance = {text:this.item.ttsText.replace(/^(Laura|Diego|Persona [1-4]|Ana|Periodista): /gm,"")};
       utterance.lang = this.item.ttsLang || "es-ES";
       utterance.rate = 0.92;
       utterance.pitch = 1;
-      const voice = this.pickSpanishVoice();
-      if (!voice) {this.note.textContent="请先安装系统西语语音后再播放。";return;}
-      utterance.voice = voice;
       utterance.onstart = () => {
         this.ttsState = "playing";
         this.updateTtsNote("正在机器朗读。");
@@ -197,26 +175,20 @@
         this.updateTtsNote(`机器朗读失败：${event.error || "unknown"}`);
       };
       this.utterance = utterance;
-      window.speechSynthesis.speak(utterance);
       this.updateTtsNote("准备朗读。");
+      window.SpanishVoice.play(utterance);
     }
 
     pauseTts() {
-      if (window.speechSynthesis && window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
-        window.speechSynthesis.pause();
-      }
+      if (this.ttsState === "playing") window.SpanishVoice.pause();
     }
 
     resumeTts() {
-      if (window.speechSynthesis && window.speechSynthesis.paused) {
-        window.speechSynthesis.resume();
-      }
+      if (this.ttsState === "paused") window.SpanishVoice.resume();
     }
 
     stopTts(silent) {
-      if (window.speechSynthesis) {
-        window.speechSynthesis.cancel();
-      }
+      window.SpanishVoice.stop();
       this.ttsState = "stopped";
       this.utterance = null;
       if (!silent) this.updateTtsNote("已停止朗读。");

@@ -103,7 +103,7 @@
       }
       this.recorders.forEach(r=>r.stop());
       this.recorders = [];
-      if (window.speechSynthesis) window.speechSynthesis.cancel();
+      window.SpanishVoice.stop();
     }
 
     show(page, options = {}) {
@@ -378,7 +378,7 @@
               </div>
               <div class="speed-controls">${[0.75,0.85,0.9,1,1.1,1.25].map(r=>`<button data-rate="${r}" aria-pressed="${r===speed}" class="${r===speed?'active':''}">${r}×</button>`).join("")}</div>
               <p role="status" data-current></p>
-              <p class="meta">使用系统已安装的西语语音。可在系统设置中下载西班牙语朗读声音。</p>
+              <p class="meta" data-voice-status></p>
             </div>
             <section class="dictation-panel"><h3>听写</h3><textarea rows="9" data-dictation aria-label="本题听写输入" placeholder="第一次不看文字稿…">${esc(read("dictations", {})[selected.id] || "")}</textarea><div class="inline-actions"><button data-compare-transcript>对照文字稿</button><button data-clear-dictation>清空本题听写</button><span data-dictation-score role="status"></span></div></section>
             <section class="transcript-panel"><div class="section-heading"><h3>文字稿（首次默认隐藏）</h3><button data-toggle-transcript>${transcriptVisible ? "隐藏" : "显示"}</button></div>${transcriptVisible ? `<label>高亮关键词<input data-transcript-keyword placeholder="p. ej. trabajo"></label><div class="transcript-text" data-transcript-text>${esc(transcript).replace(/\n/g, "<br>")}</div><p><strong>跟读：</strong>选择 2—3 句，暂停后模仿重音与连读。</p><p><strong>听后复述：</strong>不看原文，用 60—90 秒说出人物、变化、原因与结果。</p>` : "<p class='hidden-transcript'>完成至少一轮盲听和听写后再显示。</p>"}</section>
@@ -424,7 +424,7 @@
     }
 
     bindTtsLab(text,rate) {
-      const synth=window.speechSynthesis;
+      const synth=window.SpanishVoice;
       const get=sel=>this.app.querySelector(sel);
       const status=get("[data-current]");
       const play=get('[data-say="play"]');
@@ -447,17 +447,14 @@
       function stop(){
         seq++;
         running=false;
-        synth?.cancel();
+        synth.stop();
         paint();
       }
       function speak(n){
         stop();
-        const voices=synth?.getVoices().filter(v=>v.localService && /^es[-_]/i.test(v.lang))||[];
-        if(!voices.length){status.textContent="没有可用的本机西语声音。请安装后重新打开页面，或等语音列表加载后再试。";return;}
         i=Math.max(0,Math.min(n,lines.length-1));
         const item=lines[i], token=seq;
-        const u=new SpeechSynthesisUtterance(item.sentence);
-        u.voice=voices[item.speaker%voices.length];u.lang=u.voice.lang;u.rate=rate;
+        const u={text:item.sentence,rate};
         running=true;ended=false;paint();
         u.onend=()=>{
           if(token!==seq||!status.isConnected)return;
@@ -468,7 +465,7 @@
           }
         };
         u.onerror=()=>{if(token===seq&&status.isConnected){running=false;paint();status.textContent="朗读失败，请检查系统西语语音。"}};
-        synth.speak(u);
+        synth.play(u,item.speaker);
       }
       const actions={play:()=>running?stop():speak(ended?(i+1)%lines.length:i),stop:()=>{i=0;ended=false;stop()},prev:()=>speak(i-1),next:()=>speak(i+1),repeat:()=>speak(i)};
       this.app.querySelectorAll("[data-say]").forEach(b=>b.onclick=actions[b.dataset.say]);
@@ -477,7 +474,7 @@
         this.app.querySelectorAll("[data-rate]").forEach(x=>{x.classList.toggle("active",x===b);x.setAttribute("aria-pressed",x===b)});
         if(running)speak(i);
       });
-      synth?.getVoices();
+      synth.refresh();
       paint();
     }
 
@@ -725,10 +722,10 @@
     renderMaterials() {
       const summary = this.advanced.quality;
       this.shell(`
-        <header class="module-head"><div><p class="eyebrow">PRÁCTICA</p><h1>模拟题库与学习记录</h1><p>同学分享版 · 仅含模拟练习，沿用原编号 03 至 15。</p></div></header>
+        <header class="module-head"><div><p class="eyebrow">PRÁCTICA</p><h1>模拟题库与学习记录</h1><p>仅含模拟练习，沿用原编号 03 至 15。</p></div></header>
         <section class="material-grid">
         <article><h2>现有完整题库</h2><p>13 套本地机考模拟；阅读 ${this.examData.manifest?.questionCounts?.reading || 0} 题；听力 ${this.examData.manifest?.questionCounts?.listening || 0} 题。</p><button class="primary" data-open-exams>进入模拟题库</button></article>
-        <article><h2>专项练习</h2><p>8 篇原创长文、65 道口语任务、50 道写作任务及 6,150 条词汇。听力请安装系统西语语音。</p></article></section>
+        <article><h2>专项练习</h2><p>8 篇原创长文、65 道口语任务、50 道写作任务及 6,150 条词汇。</p></article></section>
         <section class="records-panel"><h2>学习记录导出/恢复</h2><p>JSON 包含本项目的 localStorage 记录；不包含录音 Blob、API Key 或密码。</p><div class="inline-actions"><button data-export-records>导出 JSON</button><label class="file-button">从 JSON 恢复<input type="file" accept="application/json" data-import-records></label><button class="danger" data-clear-records>清空学习记录</button></div><pre data-record-status role="status"></pre></section>
         <section class="review-cycle"><h2>阶段复习</h2><div><article><strong>每 7 天</strong><p>到期词汇 + 1 篇长文 + 1 道限时口语 + 1 道限时写作 + 错题回收。</p></article><article><strong>每 30 天</strong><p>进入 13 套模拟题库完成综合模拟，导出记录对比词汇、口语和写作二稿。</p></article></div></section>`);
       this.app.querySelector("[data-open-exams]").addEventListener("click", () => this.engine.renderHome());
