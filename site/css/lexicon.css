@@ -1,0 +1,74 @@
+.lex-tools, .lex-bar, .lex-pages {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+}
+.lex-tools input, .lex select, .lex-pages input {
+  background:var(--panel);
+  color:var(--ink);
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:8px;
+  min-height:38px;
+}
+.lex-tools input { flex:1; min-width:155px; }
+.lex-bar { justify-content:space-between; margin:16px 0; }
+.lex-bar span { font-weight:bold; color:var(--accent); }
+.lex-pages { justify-content:center; font-size:14px; }
+.lex-pages input { width:64px; text-align:center; }
+:root .lex-tools button[aria-pressed=true] {
+  color:white;
+  background:#006c6d;
+  border-color:transparent;
+}
+.lex-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  align-items:start;
+  gap:14px;
+  margin-bottom:18px;
+}
+.lex table {
+  table-layout:fixed;
+  width:100%;
+  border:1px solid var(--line);
+  border-radius:10px;
+  border-spacing:0;
+  overflow:hidden;
+  background:var(--panel);
+  text-align:left;
+}
+.lex th, .lex td { padding:6px 8px; line-height:1.45; overflow-wrap:anywhere; }
+.lex th { background:var(--soft-accent); color:var(--accent); font-size:.89em; padding-block:11px; }
+.lex th:first-child { width:37%; }
+.lex th:nth-child(2), .lex td:nth-child(2) { width:17%; text-align:center; padding-inline:2px; }
+.lex td { border-top:1px solid var(--line); font-size:.94em; }
+.lex td:nth-child(2) { color:var(--muted); font-size:.82em; }
+.lex tr:hover { background:var(--soft-accent); }
+:root .lex td button {
+  display:block;
+  width:100%;
+  min-height:32px;
+  padding:0;
+  text-align:left;
+  background:transparent;
+  border:0;
+  line-height:inherit;
+  overflow-wrap:anywhere;
+}
+.lex [data-word] { font-weight:bold; }
+:root .lex [data-word][aria-pressed=true] { color:var(--accent-2); }
+.lex [data-word][aria-pressed=true]::before { content:"★ "; }
+.lex td button:hover { text-decoration:underline; }
+:root .lex [data-answer] { color:var(--accent); }
+.lex p, .lex small { color:var(--muted); line-height:1.6; font-size:.87em; }
+@media(max-width:1023px) {
+  .lex-grid { grid-template-columns:1fr; }
+}
+@media(max-width:600px) {
+  .lex-tools .plan-switch { width:100%; }
+  .lex-tools .plan-switch button { padding-inline:4px; flex:1; }
+  .lex-tools input { width:100%; }
+  .lex-pages button { padding-inline:8px; }
+}
