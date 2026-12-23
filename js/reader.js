@@ -1,6 +1,13 @@
 (() => {
   const {terms, forms, icons}=window.ReaderKit;
   Object.assign(terms,{
+    herramienta:["阴名","工具；手段"],herramientas:["阴名","工具；手段（复数）"],
+    digitalización:["阴名","数字化"],educativa:["形","教育的（阴性）"],educativo:["形","教育的"],
+    pantallas:["阴名","屏幕（复数）"],aulas:["阴名","教室（复数）"],sistemas:["阳名","系统（复数）"],
+    capaces:["形","有能力的（复数），capaces de + 不定式"],textos:["阳名","文本；文章（复数）"],
+    operaciones:["阴名","操作；运算（复数）"],mentales:["形","思维的；心理的（复数）"],
+    concepto:["阳名","概念；观念"],maneras:["阴名","方式；方法（复数）"],
+    tecnología:["阴名","技术；科技"],tutor:["阳名","导师；辅导教师；监护人"],
     ni:["连","也不；既不…也不…"],u:["连","或（用于以 o 音开头的词前）"],españa:["专有名词","西班牙"],ia:["缩写","人工智能"],microbiota:["阴名","微生物群"],energía:["阴名","能量；能源；精力"],incluso:["副","甚至；包括…在内"],material:["名 / 形容词","材料；物质的"],gran:["形","大的；伟大的（grande 的短尾形式）"],ante:["介","在…面前；面对"],humano:["形容词 / 名词","人类的；人"],consultoría:["阴名","咨询服务；咨询公司"],humanos:["形容词 / 名词","人类的；人类"],materiales:["名词 / 形容词","材料；物质的"],"derechos humanos":["名词短语","人权"],"inteligencia artificial":["名词短语","人工智能"],"a menudo":["副词短语","经常；常常"]
   });
   const icon=k=>icons[k]||"";
@@ -223,7 +230,7 @@
       };
       if(text.length>1500)return render("选段过长，请选取 1500 字符以内的句子。");
       const fallback=translations(text);
-      if(!window.centroLocal)return render(fallback+"<small>完整解析需本地服务和语法模型</small>");
+      if(!window.centroLocal)return render(word?fallback:fallback+"<small>完整解析需本地服务和语法模型</small>");
       const known=Object.hasOwn(terms,text.toLowerCase());
       const quick=word||known?fallback.replace(/<div>[^<]*暂未收录<\/div>/g,""):"";
       render(quick+"<small>正在本机分析…</small>");
@@ -328,6 +335,10 @@
       <aside class="word-tip" role="dialog" aria-label="西中释义" hidden></aside>
     </div>`);
     const search=$(".reader-index input"),list=$(".reader-list"),status=$(".reader-sync small"),importPanel=$("[data-import-panel]"),importStatus=$("[data-import-status]"),docx=$("[data-reading-docx]");
+    if(window.centroDesktop){
+      docx.accept=".txt,.md,.markdown";
+      importPanel.querySelector("small").textContent="UTF-8 文本或 Markdown，限 1 MB。文章保存在本机浏览器中，请保留原文件。";
+    }
     importPanel.hidden=tab!=="imports";
     if(!window.localReadingImports){docx.disabled=true;importStatus.textContent="导入文档需通过本地服务打开，详见使用说明。"}
     else importStatus.textContent=opt.importMessage||"";
@@ -375,9 +386,13 @@
           if(!/\.(docx|txt|md|markdown)$/i.test(file.name))throw Error("格式不支持");
           const limit=/\.docx$/i.test(file.name)?20:1;
           if(file.size>limit*1024*1024)throw Error("超过 "+limit+" MB");
+          let result;
+          if(window.centroDesktop) result=await centroRescue.importText(file);
+          else {
           const response=await fetch("/api/reading/import",{method:"POST",headers:{"Content-Type":"application/octet-stream","X-File-Name":encodeURIComponent(file.name)},body:file});
-          const result=await response.json();
+          result=await response.json();
           if(!response.ok||!result.article)throw Error(result.error||"导入失败");
+          }
           last=result.article;
           window.localReadingImports=[last,...window.localReadingImports.filter(x=>x.id!==last.id)];
           if(result.duplicate)duplicates++;else added++;
@@ -414,7 +429,10 @@
       finally{busy=false;if(status.isConnected)tool("sync").disabled=false}
     }
     tool("sync").onclick=()=>update(true);
-    if(tab!=="news")tool("sync").hidden=true;
+    if(!online){
+      tool("sync").hidden=true;
+      if(tab==="news")status.textContent="新闻更新需使用 Node.js 源码版";
+    }else if(tab!=="news")tool("sync").hidden=true;
     else{
       const label=document.createElement("label");
       label.style.flex="none";
@@ -428,11 +446,11 @@
       tool("sync").before(label);
       if(online&&input.checked)update(false);
     }
-    const poll=tab==="news"&&read("newsAuto",false)?setInterval(()=>update(false),900000):null;
+    const poll=online&&tab==="news"&&read("newsAuto",false)?setInterval(()=>update(false),900000):null;
     let release;
     center.readerCleanup=()=>{clearInterval(poll);release?.();document.body.classList.remove("doc-focus")};
     center.bindComplete("reading",30);
-    if(!item){$(".doc-bar").hidden=true;$(".doc-content").textContent="暂无文章，可切换至新文章或精读练习。";return}
+    if(!item){$(".doc-bar").hidden=true;$(".doc-content").textContent="暂无文章，请选择精读练习或导入本机文档。";return}
     const news=!!item.body, id=item.id, words=count(item);
     if(window.centroLocal){
       const url=new URL(location.href);
@@ -445,7 +463,7 @@
     const article=news?item.body.map(([k,t])=>k==="h3"?`<h3>${esc(t)}</h3>`:`<p>${esc(t)}</p>`).join(""):item.text.split(/\n\n+/).map(t=>`<p>${esc(t)}</p>`).join("");
     $(".doc-content").innerHTML=`<article class="doc-sheet" lang="es" tabindex="0">
       <header><div class="byline">${news?`<a target="_blank" rel="noopener noreferrer" href="${esc(item.url)}">The Conversation España ${icon("external-link")}</a> · ${esc(item.date)}`:esc(item.level+" · "+item.theme)}</div>
-      <h2>${esc(item.title)}</h2><p>${esc(item.subtitle?item.subtitle:item.sourceName?"本机文件 · "+item.sourceName:news?item.author:item.sourceType+" "+item.source)}</p></header>
+      <h2>${esc(item.title)}</h2><p>${esc(item.subtitle?item.subtitle:item.sourceName?"本机文件 · "+item.sourceName:news?item.author:item.sourceType)}</p></header>
       <section data-long-text>${article}</section>
       ${news?`<small class="print-source">${esc(item.url)}</small>`:""}</article>`;
     release=bindLookup($(".doc-sheet"),$(".word-tip"),id,read,write);

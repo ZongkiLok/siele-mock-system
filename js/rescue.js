@@ -88,5 +88,22 @@ function mount(){
   msg.textContent=await restore(await unpack(f))?'恢复完成，刷新后生效':'已取消'
  })
 }
-window.centroRescue={checkpoint,mount,capture,pack,unpack}
+const library=(write,fn)=>store('centroLectura','articles',write,fn)
+const articles=async()=> (await library(false,s=>request(s.getAll()))).sort((a,b)=>b.created-a.created)
+async function importText(file){
+ if(!/\.(txt|md|markdown)$/i.test(file.name))throw Error('Word 文档请用源码版导入')
+ if(file.size>1048576)throw Error('文本限 1 MB')
+ const raw=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer())
+ const text=raw.trim().replace(/\r\n?/g,'\n').replace(/\n+/g,'\n\n')
+ if(!text||text.includes('\0'))throw Error('请使用非空的 UTF-8 文本')
+ const id='text-'+await hash(new Blob([text]))
+ const article={id,title:file.name.replace(/\.[^.]+$/,''),sourceName:file.name,text,level:'本机导入',theme:'个人阅读',created:Date.now()}
+ return library(true,async s=>{
+   const saved=await request(s.get(id))
+   if(saved)return {article:saved,duplicate:true}
+   s.add(article,id)
+   return {article,duplicate:false}
+ })
+}
+window.centroRescue={articles,importText,checkpoint,mount,capture,pack,unpack}
 })()

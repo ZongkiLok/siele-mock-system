@@ -43,13 +43,13 @@ const button=(r,l)=>`<button data-route="${r}">${esc(l||labels[r])}</button>`
 function home(c){
  const {minutes,left,keys,done}=plan(),goal=read('goalV3'),recent=read('lastActivity'),next=keys.find(k=>!done[k]?.completed&&(k!=='review'||due().length)),miss=errors(),count=due().length
  const why={review:count+' 个词已到期',grammar:miss.length?'上次错在「'+taller[miss[0][0]][0]+'」':'从一个具体语境判断用法',listening:'先盲听，再核对文字稿',reading:'读一段，收藏带原句的生词',speaking:'试录后，回听一次回答',writing:'写初稿，检查任务覆盖点',verbs:'遮住变位，再默写',exams:'考前冲刺 · 可选单项训练'}
- c.shell(`<div class="work"><div class="kicker">HOY　/　${day()}　 ·　${esc(goal.target||'B2')}${left>=0&&left!==null?'　距考试 '+left+' 天':''}</div>
+ c.shell(`<div class="work"><div class="kicker">HOY　/　${day()}　 ·　${esc(goal.target||'日常学习')}${left>=0&&left!==null?'　距考试 '+left+' 天':''}</div>
  <div class="agenda"><section><h1>${next?'先练'+labels[next]:'今天的计划已完成'}</h1><p>${next?esc(why[next]||'继续练习'):'可以查看记录，或再读一篇文章。'}</p>
  <div class="actions"><button class="primary" id="begin">${next?'开始训练　→':'查看学习记录'}</button>${labels[recent.page]?'<button id="resume">继续'+labels[recent.page]+'</button>':''}</div>
  <h2>今日安排　<small>${keys.filter(k=>done[k]?.completed).length} / ${keys.length}</small></h2>
  ${keys.map((k,i)=>`<div class="lesson"><b>${('0'+(i+1)).slice(-2)}</b>${button(k)}<span>${Math.floor(minutes/keys.length)+(i<minutes%keys.length?1:0)} 分钟</span><button data-check="${k}">${done[k]?.completed?'已完成 ✓':'标记完成'}</button></div>`).join('')}
  </section><aside><h2>今天学多久？</h2><div class="actions">${[15,30,60,90].map(t=>`<button data-min="${t}" aria-pressed="${t===minutes}">${t} 分</button>`).join('')}</div>
- <form id="goal"><label>自定分钟<input type="number" name="minutes" value="${minutes}" min="5" max="480" required></label><label>目标<select name="target">${['B1','B2','C1','C2'].map(v=>`<option ${v===(goal.target||'B2')?'selected':''}>${v}</option>`).join('')}</select></label><label>考试日期<input type="date" name="exam" value="${esc(goal.exam)}"></label><button>更新安排</button></form>
+ <form id="goal"><label>自定分钟<input type="number" name="minutes" value="${minutes}" min="5" max="480" required></label><label>目标<select name="target">${['日常学习','A1','A2','B1','B2','C1','C2'].map(v=>`<option ${v===(goal.target||'日常学习')?'selected':''}>${v}</option>`).join('')}</select></label><label>考试日期（选填）<input type="date" name="exam" value="${esc(goal.exam)}"></label><button>更新安排</button></form>
  <h2>待复习</h2><div class="actions">${button('review',count+' 个生词')}${button('errors',miss.length+' 道错题')}</div><p>按到期生词、未解决的错题和近期较少练习的项目安排。</p>${button('records','学习分析与备份')}</aside></div></div>`)
  $('#begin').onclick=()=>c.show(next||'records',next==='grammar'&&miss.length?{i:+miss[0][0]}:{})
  if($('#resume'))$('#resume').onclick=()=>c.show(recent.page,recent.options)

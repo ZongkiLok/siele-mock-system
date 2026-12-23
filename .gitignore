@@ -99,3 +99,5 @@ private_materials/
 # Old versions
 *.old/
 *-old/
+
+/desktop/dist/

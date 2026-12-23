@@ -1,54 +1,40 @@
-# 西班牙语高阶训练中心
+<div align="center">
+  <img src="brand/icon-1024.png" width="76" alt="">
+  <h1>西班牙语高阶训练中心</h1>
+  <p>为中文学习者设计的西语自习室。读文章、查变位、练听说，生词连同原句一起复习。</p>
+  <p><strong><a href="https://github.com/ZongkiLok/siele-mock-system/releases/latest/download/Spanish-Center-macOS-Universal.dmg">下载 macOS 版</a>　·　<a href="https://github.com/ZongkiLok/siele-mock-system/releases/latest/download/Spanish-Center-Windows-x64.exe">下载 Windows 版</a></strong>　·　<a href="https://github.com/ZongkiLok/siele-mock-system/releases/latest">更新记录</a>　·　<a href="docs/guide.md">使用指南</a></p>
+</div>
 
-**3.1.0 · Centro de Entrenamiento Avanzado de Español**
+![精读时选词查看西中释义，并保留原句加入复习](docs/images/reading.png)
 
-选好今天的学习时间、目标和考试日期，从首页进入第一项练习。系统按到期生词、错题和近期练习记录安排任务，无需注册。
+## 从一篇文章开始
 
-## 打开训练中心
+读到陌生的词，选中就能查中文释义。点「加入复习」，下次翻卡还能看到它在原文里的用法。想再琢磨的句子，可以单独划线或记笔记。
 
-- [下载 main 当前版本的 ZIP](https://github.com/ZongkiLok/siele-mock-system/archive/refs/heads/main.zip)，解压后双击 `index.html` 即可离线学习。浏览器可能限制本地文件的麦克风权限和存储。
-- 在 Mac 上建议安装 [Node.js](https://nodejs.org/) 22 或更新版本，再双击 `启动学习.command`。默认浏览器将打开 http://127.0.0.1:18787/ 。关掉启动窗口会停止服务。没有 Node.js 时，启动器改用离线页面。
-- 也可以在 Windows 或 Mac 的项目目录运行 `node server.js`，再打开上面的地址。核心功能无需下载 npm 依赖。
-- [旧版安装包 v1.1.0](https://github.com/ZongkiLok/siele-mock-system/releases/tag/v1.1.0) 与本页源码版本不同。更换浏览器、端口或打开方式会切换存储空间，升级前请备份。
+**今天只有 30 分钟？** 选好时间，首页就会排好练习。上次答错的语法题、到了复习时间的词和最近练得少的项目，都会影响接下来的安排。无需注册，日常练习可以离线完成。
 
-## 练习与复盘
+| **词汇** · 6,150 个词和短语，遮住中文自测 | **变位** · 从 tengo 查回 tener，按时态练习 |
+|:---|:---|
+| ![三栏分级词汇库](docs/images/vocabulary.png) | ![tener 的人称与时态对照](docs/images/verbs.png) |
+| **听力** · 逐句重听、调速、听写，再核对原文 | **写作** · 从提纲写到成稿，对照范文修改 |
+| ![听力工作台](docs/images/listening.png) | ![写作任务与段落提示](docs/images/writing.png) |
 
-在「词汇库」按级别背诵，点西语词条收藏。到「复习」翻面并评价记忆情况。在「语法」答错后，可以到「错题」订正。「动词变位」支持按人称、时态练习和变位反查。写作工作台会保存草稿，可查看历史版本。
+<details>
+<summary><strong>看看今日计划、口语训练和复习卡片</strong></summary>
 
-在「SIELE」选择 Global、组合或单项，再选一组练习。限时模式按模块倒计时，听力每条最多播放两次。需要查看文字稿时请使用自由练习或听力工作台。提交后可查看答案和复盘。这里按答对项统计，听力的多选题会拆成多个计分项，不折算官方分数或 CEFR 等级。
+按提示组织观点，录两遍，回听比较。复习时先回想意思，再翻面，按记忆情况安排下次复习。
 
-系统检测本机西语声音，找不到合适声音时使用随附的 meSpeak 离线合成器。内置声音较机械，可在听力工作台切换速度、逐句暂停、重听和听写。口语练习首次录音需要允许浏览器访问麦克风。两次录音可以分别回放或下载，录音保存在浏览器 IndexedDB，服务器没有录音上传接口。
+![今日计划](docs/images/home.png)
+![口语工作台](docs/images/speaking.png)
+![带原句的生词复习](docs/images/review.png)
+</details>
 
-## 练习内容与限制
+## 怎么打开
 
-本项目独立制作，与 SIELE 官方没有隶属关系。模拟题由 AI 生成，适合熟悉答题流程。材料间有大量重复，尚未完成逐题语言审校。不能把 13 组练习当作 13 套独立、等值的考试。
+**Mac** 打开 DMG，把应用拖到「应用程序」。**Windows x64** 双击 EXE。两者都在默认浏览器打开，无需另装运行环境。Mac 版未公证，Windows 版未签名，系统可能提示安全警告。也可以[下载网页源码](https://github.com/ZongkiLok/siele-mock-system/archive/refs/heads/main.zip)，解压后打开 `index.html`。
 
-| 模块 | 当前内容 |
-| --- | --- |
-| 模拟练习 | 编号 03 至 15，每组阅读 5、听力 6、写作 2、口语 5 个任务 |
-| 阅读 | 共 494 条题目记录，按题干去重为 30 种，按题干和选项组合去重为 62 种 |
-| 听力 | 共 416 条题目记录，按题干或题干与选项组合去重均为 32 种。每组 32 题，共 34 个计分项 |
-| 写作 | 26 项套题任务，另有 50 项专项练习，其中 20 项附 B2、C1 两版范文 |
-| 口语 | 65 项模拟任务，附 AI 参考回答 |
-| 语言学习 | 8 篇原创精读、24 道语法语境练习、6,150 条 A1 至 C1 词汇。等级为学习建议 |
+学习记录和口语录音保存在当前浏览器，换设备或清理数据前请先到「资料」备份。听力由本机合成语音朗读。另有可选的 SIELE 模拟练习，部分生成内容重复，仅供熟悉流程。
 
-## 导入与联网功能
-
-在本地服务中打开「长篇阅读 → 我的导入」，拖入 UTF-8 TXT、Markdown 或 DOCX。文本上限为 1 MB，Word 上限为 20 MB，Word 解析需要 Python 3。可以选词查义、划线、记笔记。相同文档不会重复保存，题目识别效果取决于排版。
-
-- 内置精读和词典可以离线使用。若要在「新文章」更新新闻，在目录执行一次 `npm ci --ignore-scripts` 并重启服务。更新调用 curl 请求 [The Conversation 西语订阅源](https://theconversation.com/es/articles.atom)，取决于网络和来源可用性。默认关闭自动更新。
-- 可选长句分析需要另行配置 Python 环境、spaCy 西语模型和本机翻译模型，详见 `reader-grammar.cjs` 和 `scripts/grammar.py`。未附带这些模型。缺少模型时仍可用词典，无法提供完整句法与整句翻译。
-
-## 备份与隐私
-
-「资料 → 保存学习档案到本机」导出包含录音和文字记录的 `.esbackup`。在目标浏览器通过「恢复档案」导入，确认后刷新。档案未加密，请自行保管。只需要文字记录时选「导出 JSON」。导入的文章另存于 `data/reading-imports-local.json`，更新程序前请单独备份。清除网站数据可能丢失学习记录。
-
-当前发布文件不含真实题库、个人文章、用户录音或学习档案。请勿提交自用材料、缓存、备份或录音。
-
-## 来源和许可
-
-自有程序代码沿用 [MIT](LICENSE)。随附 [meSpeak 2.0.2](https://www.npmjs.com/package/mespeak/v/2.0.2) 与西语规则由 Norbert Landsteiner、Mikola Lysenko 等基于 speak.js 和 eSpeak 开发，组合发行遵循 [GPL v3](vendor/COPYING.txt)。[conjugate-esp](data/conjugate-esp-LICENSE.txt)、[fast-diff](data/fast-diff-LICENSE.txt) 和 [Lucide](data/lucide-license.txt) 的许可单独保留。阅读中的变位索引由 conjugate-esp 生成。
-
-词汇及阅读词典中来自[中文维基词典贡献者](https://zh.wiktionary.org/wiki/Category:西班牙語詞元)的释义经 [Kaikki](https://kaikki.org/zhwiktionary/) 提取、简繁转换、筛选、补充和修订，词库按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 分享。可按西语词头查询原词条历史。分级参考[塞万提斯学院课程计划](https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/indice.htm)、[wordfreq](https://github.com/rspeer/wordfreq) 和 [FrequencyWords](https://github.com/hermitdave/FrequencyWords)。
+[导入文档与备份](docs/guide.md) · [练习内容与限制](docs/guide.md#练习内容与限制) · [来源和许可](docs/guide.md#来源和许可)
 
 ©ZongkiLok

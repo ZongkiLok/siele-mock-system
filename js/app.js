@@ -2,13 +2,18 @@
   const app = document.getElementById("app");
   try {
     const data = window.SIELE_DATA;
-    window.centroLocal = location.protocol === "http:" && ["127.0.0.1","localhost"].includes(location.hostname);
+    window.centroDesktop = document.documentElement.hasAttribute("data-desktop");
+    window.centroLocal = !window.centroDesktop && location.protocol === "http:" && ["127.0.0.1","localhost"].includes(location.hostname);
     const engine = new window.SieleExamEngine(app, data);
     const center = new window.SpanishAdvancedTrainingCenter(app, data, engine);
     if(window.centroLocal){
       try{const response=await fetch("/api/reading/imports",{cache:"no-store"});if(response.ok)window.localReadingImports=(await response.json()).rows||[]}catch{ /* 本地导入服务不可用时仍可阅读内置文章 */ }
     }
-    if(window.centroLocal){
+    if(window.centroDesktop){
+      setInterval(()=>fetch("/alive",{cache:"no-store"}).catch(()=>{}),120000);
+      try{window.localReadingImports=await centroRescue.articles()}catch{console.warn("本机文章库不可用")}
+    }
+    if(window.centroLocal||window.centroDesktop){
       try{await centroRescue.checkpoint()}catch(e){console.warn("本机快照失败",e);alert("未保存升级快照，请在资料页手动备份。")}
     }
     center.start();
