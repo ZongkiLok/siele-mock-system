@@ -5,6 +5,20 @@
     return `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}_${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}`;
   }
 
+  function localClip(key,blob) {
+    return new Promise((resolve,reject)=>{
+      const request=indexedDB.open("sieleLocalClips",1);
+      request.onupgradeneeded=()=>request.result.createObjectStore("clips");
+      request.onerror=()=>reject(request.error);
+      request.onsuccess=()=>{
+        const db=request.result, tx=db.transaction("clips",blob?"readwrite":"readonly"),store=tx.objectStore("clips");
+        const op=blob?store.put(blob,key):store.get(key);
+        tx.oncomplete=()=>{db.close();resolve(op.result)};
+        tx.onabort=()=>{db.close();reject(tx.error)};
+      };
+    });
+  }
+
   class SieleRecorder {
     constructor(container, item, number) {
       this.container = container;
@@ -21,31 +35,33 @@
         <div class="recorder-panel">
           <div class="recorder-tools">
             <button type="button" class="primary" data-action="start">开始录音</button>
+            <button type="button" data-action="pause" disabled>暂停录音</button>
             <button type="button" data-action="stop" disabled>停止录音</button>
             <button type="button" data-action="download" disabled>下载录音</button>
-            <button type="button" data-action="server" disabled>保存到 recordings/</button>
+            <button type="button" data-action="server">历史录音</button>
           </div>
           <div class="recorder-status" data-role="status">等待麦克风授权。</div>
           <audio controls data-role="playback"></audio>
         </div>
       `;
       this.startBtn = this.container.querySelector('[data-action="start"]');
+      this.pauseBtn = this.container.querySelector('[data-action="pause"]');
       this.stopBtn = this.container.querySelector('[data-action="stop"]');
       this.downloadBtn = this.container.querySelector('[data-action="download"]');
       this.serverBtn = this.container.querySelector('[data-action="server"]');
       this.status = this.container.querySelector('[data-role="status"]');
       this.playback = this.container.querySelector('[data-role="playback"]');
       this.startBtn.addEventListener("click", () => this.start());
+      this.pauseBtn.addEventListener("click", () => this.togglePause());
       this.stopBtn.addEventListener("click", () => this.stop());
       this.downloadBtn.addEventListener("click", () => this.download());
-      this.serverBtn.addEventListener("click", () => this.saveToServer());
-      if (location.protocol === "file:") {
-        this.serverBtn.title = "直接打开 HTML 时不可自动写入 recordings，请使用下载按钮或运行 server.js。";
-      }
+      this.history=document.createElement("div");
+      this.container.append(this.history);
+      this.serverBtn.addEventListener("click", () => this.toggleHistory());
     }
 
-    filename() {
-      return `speaking_task_${String(this.number).padStart(2, "0")}_${stamp()}.webm`;
+    filename(extension = "webm") {
+      return `speaking_task_${String(this.number).padStart(2, "0")}_${stamp()}.${extension}`;
     }
 
     async start() {
@@ -54,49 +70,103 @@
         return;
       }
       try {
+        this.startBtn.disabled=true;
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        if(!this.container.isConnected){stream.getTracks().forEach(t=>t.stop());return}
+        this.stream=stream;
+        this.startedAt=Date.now();
+        this.pauseMs=0;
+        this.currentKey=crypto.randomUUID();
+        if(window.AudioContext){
+          try{
+            const ctx=this.ctx=new AudioContext(),meter=ctx.createAnalyser(),buffer=new Uint8Array(meter.fftSize);
+            ctx.createMediaStreamSource(stream).connect(meter);
+            this.level=setInterval(()=>{
+              if(this.mediaRecorder?.state!=="recording")return;
+              meter.getByteTimeDomainData(buffer);
+              const elapsed=Math.floor((Date.now()-this.startedAt-this.pauseMs)/1000);
+              const peak=buffer.reduce((m,v)=>Math.max(m,Math.abs(v-128)),0);
+              this.status.textContent="录音中 · "+elapsed+" 秒 · 峰值 "+Math.round(peak/128*100)+"%";
+            },180);
+          }catch{}
+        }
         this.chunks = [];
         this.blob = null;
-        this.currentFilename = this.filename();
-        this.mediaRecorder = new MediaRecorder(stream, { mimeType: this.pickMimeType() });
+        const mimeType = this.pickMimeType();
+        this.currentFilename = this.filename(mimeType.includes("mp4") ? "m4a" : "webm");
+        this.mediaRecorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
         this.mediaRecorder.addEventListener("dataavailable", (event) => {
           if (event.data && event.data.size > 0) this.chunks.push(event.data);
         });
-        this.mediaRecorder.addEventListener("stop", () => {
+        this.finished=new Promise(resolve=>this.resolveStop=resolve);
+        this.mediaRecorder.addEventListener("stop", async () => {
+          clearInterval(this.level);
+          this.ctx?.close().catch(()=>{});
+          clearTimeout(this.autoStop);
           this.blob = new Blob(this.chunks, { type: this.mediaRecorder.mimeType || "audio/webm" });
           stream.getTracks().forEach((track) => track.stop());
-          this.playback.src = URL.createObjectURL(this.blob);
+          if(this.playback.src)URL.revokeObjectURL(this.playback.src);
+          if(this.container.isConnected)this.playback.src = URL.createObjectURL(this.blob);
+          try{
+            if(!this.blob.size)throw Error();
+            await localClip(this.currentKey,this.blob);
+            window.SieleStorage.addRecording({
+              itemId:this.item.id,attempt:this.item.attempt,clip:this.currentKey,
+              filename:this.currentFilename,title:this.item.title,createdAt:new Date().toISOString(),
+              seconds:Math.round((Date.now()-this.startedAt-this.pauseMs)/1000),savedBy:"indexedDB"
+            });
+            this.status.textContent="已保存在本机 · "+this.currentFilename;
+          }catch{this.status.textContent="本机保存失败，请立即下载录音。"}
+          this.resolveStop();
           this.downloadBtn.disabled = false;
           this.serverBtn.disabled = false;
           this.startBtn.disabled = false;
+          this.pauseBtn.disabled = true;
+          this.pauseBtn.textContent = "暂停录音";
           this.stopBtn.disabled = true;
-          this.status.innerHTML = `录音完成：${this.currentFilename}`;
-          window.SieleStorage.addRecording({
-            itemId: this.item.id,
-            title: this.item.title,
-            filename: this.currentFilename,
-            createdAt: new Date().toISOString(),
-            savedBy: "browser",
-          });
         });
+        if(this.item.attempt){
+          this.pauseBtn.hidden=true;
+          this.autoStop=setTimeout(()=>this.stop(),(this.item.responseSeconds||120)*1000);
+        }
         this.mediaRecorder.start();
         this.startBtn.disabled = true;
+        this.pauseBtn.disabled = false;
         this.stopBtn.disabled = false;
         this.downloadBtn.disabled = true;
         this.serverBtn.disabled = true;
         this.status.innerHTML = '<span class="recording-dot"></span>正在录音...';
       } catch (error) {
+        this.startBtn.disabled=false;
+        this.stream?.getTracks().forEach(t=>t.stop());
+        this.ctx?.close().catch(()=>{});
+        clearInterval(this.level);clearTimeout(this.autoStop);this.resolveStop?.();
         this.status.textContent = `无法启动录音：${error.message}`;
       }
     }
 
+    togglePause() {
+      if (!this.mediaRecorder) return;
+      if (this.mediaRecorder.state === "recording") {
+        this.pauseStart=Date.now();this.mediaRecorder.pause();
+        this.pauseBtn.textContent = "继续录音";
+        this.status.textContent = "录音已暂停。";
+      } else if (this.mediaRecorder.state === "paused") {
+        this.pauseMs+=Date.now()-this.pauseStart; this.mediaRecorder.resume();
+        this.pauseBtn.textContent = "暂停录音";
+        this.status.innerHTML = '<span class="recording-dot"></span>正在录音...';
+      }
+    }
+
     pickMimeType() {
-      const types = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4"];
+      const safari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+      const types = safari ? ["audio/mp4", "audio/webm;codecs=opus", "audio/webm"] : ["audio/webm;codecs=opus", "audio/webm", "audio/mp4"];
       return types.find((type) => MediaRecorder.isTypeSupported(type)) || "";
     }
 
     stop() {
       if (this.mediaRecorder && this.mediaRecorder.state !== "inactive") {
+        this.pauseBtn.disabled = true;
         this.mediaRecorder.stop();
       }
     }
@@ -114,35 +184,31 @@
       this.status.textContent = `已触发下载：${link.download}`;
     }
 
-    async saveToServer() {
-      if (!this.blob) return;
-      if (location.protocol === "file:") {
-        this.status.textContent = "直接打开 HTML 时不能自动写入项目目录。请下载后放入 recordings/，或运行 node server.js。";
-        return;
+    async toggleHistory() {
+      if(this.history.childElementCount){
+        this.history.querySelectorAll("audio").forEach(a=>URL.revokeObjectURL(a.src));
+        this.history.replaceChildren();return;
       }
-      try {
-        const filename = this.currentFilename || this.filename();
-        const response = await fetch(`/api/recordings?filename=${encodeURIComponent(filename)}`, {
-          method: "POST",
-          headers: { "Content-Type": this.blob.type || "audio/webm" },
-          body: this.blob,
-        });
-        if (!response.ok) throw new Error(await response.text());
-        const result = await response.json();
-        window.SieleStorage.addRecording({
-          itemId: this.item.id,
-          title: this.item.title,
-          filename: result.filename,
-          path: result.path,
-          createdAt: new Date().toISOString(),
-          savedBy: "server",
-        });
-        this.status.textContent = `已保存到 ${result.path}`;
-      } catch (error) {
-        this.status.textContent = `服务器保存失败：${error.message}`;
+      const records=window.SieleStorage.getRecordings().filter(r=>r.itemId===this.item.id&&r.clip);
+      if(!records.length){this.status.textContent="本题还没有保存的录音。";return}
+      for(const r of records.slice(0,12)){
+        const row=document.createElement("p");
+        row.textContent=new Date(r.createdAt).toLocaleString()+" · "+r.seconds+" 秒 ";
+        const load=document.createElement("button");
+        load.textContent="试听";
+        load.onclick=async()=>{
+          try{
+            const blob=await localClip(r.clip);
+            const audio=document.createElement("audio"),link=document.createElement("a");
+            audio.controls=true;
+            link.href=audio.src=URL.createObjectURL(blob);
+            link.download=r.filename;link.textContent="下载";
+            load.replaceWith(audio,link);
+          }catch{load.textContent="无法读取录音"}
+        };
+        row.append(load);this.history.append(row);
       }
     }
   }
-
-  window.SieleRecorder = SieleRecorder;
+  window.SieleRecorder=SieleRecorder;
 })();

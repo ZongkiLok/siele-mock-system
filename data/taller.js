@@ -1,0 +1,27 @@
+// 原创语境练习。等级是编写者建议，不是官方题目。
+window.taller=[
+["时间从句","Cuando ___ el buque, avisaremos al cliente.","llegue","llega","船到港后我们会通知客户。","avisaremos 把到港放在尚未发生的未来。时间从句用现在虚拟式，主句保留将来时。","Cuando llega un buque, avisamos al cliente. 每次到港都通知，陈述惯例。"],
+["时间从句","En cuanto ___ la noticia ayer, llamé a la redacción.","leí","leyera","昨天我一读到这条消息就打给了编辑部。","ayer 和 llamé 指向已经发生的两件事。en cuanto 本身不强制使用虚拟式。","En cuanto lea la noticia, te llamaré. 等我读完就给你打电话。"],
+["让步","Aunque mañana ___, saldremos. El pronóstico aún es incierto.","llueva","lloverá","明天就算下雨，我们也要出发。","把下雨作为假设，不对天气作出预测。","Aunque llueve, salimos. 虽然正在下雨，我们还是出门。"],
+["关系从句","Buscamos a alguien que ___ traducir del chino. Aún no tenemos candidato.","sepa","sabrá","我们想找一位能翻译中文的人，目前还没有人选。","先行词指尚未确定的人，对能力提出要求，用虚拟式。","Conozco a alguien que sabe traducir del chino. 我认识这样的人。"],
+["目的从句","Te envío el informe para que lo ___ antes de la reunión.","revises","revisas","我发给你报告，方便你在会前审阅。","发送人和审阅人不同，para que 后用虚拟式。","Leo el informe para preparar la reunión. 同一主语，用不定式。"],
+["时态呼应","La editora nos pidió que ___ las cifras aquel mismo día.","comprobáramos","comprobaríamos","编辑要我们当天核对数字。","过去的请求支配过去未完成虚拟式。comprobásemos 也可以。","Nos pide que comprobemos las cifras. 她现在要求我们核实数字。"],
+["条件句","Si ___ más tiempo ahora, ampliaría la muestra.","tuviera","tendría","如果现在时间多一点，我会扩大样本。","对当下作非现实假设，si 后用过去未完成虚拟式。","Si tengo tiempo, ampliaré la muestra. 把有时间视为现实可能。"],
+["条件句","Si nos hubieran avisado, ___ el embarque a tiempo.","habríamos aplazado","aplazaremos","要是当时有人通知，我们就能及时推迟装船。","对过去作相反假设。结果可用复合条件式，也可以说 hubiéramos aplazado。","Si nos avisan, aplazaremos el embarque. 事情仍有可能发生。"],
+["过去时","Mientras ___ la entrevista, se cortó la luz.","grabábamos","grabaremos","我们录采访的时候停电了。","进行中的录制构成背景，突然停电用简单过去时。","Grabamos la entrevista en veinte minutos. 强调完成所花时间。"],
+["过去完成时","Cuando llegamos al puerto, el barco ya ___.","había zarpado","habrá zarpado","到港时船已经开走了。","参照点是过去的 llegamos，离港发生得更早。","Cuando lleguemos, ya habrá zarpado. 参照点在未来。"],
+["ser 与 estar","La rueda de prensa ___ en el salón de actos.","es","está","记者会在礼堂举行。","说明活动举办地点用 ser，中文的“在”也可能指物体位置。","El micrófono está en el salón. 麦克风放在礼堂。"],
+["por 与 para","El puerto cerró ___ falta de visibilidad.","por","para","港口因能见度不足而关闭。","引出原因用 por。","Cerró para evitar accidentes. 为避免事故而关闭。"],
+["无人称 haber","En la reunión ___ varias propuestas.","hubo","hubieron","会上有人提出了几项建议。","规范书面语中，表示存在的 haber 无人称，保持第三人称单数。","Existieron varias alternativas. existir 有复数主语。"],
+["被动 se","Se ___ dos nuevos estudios sobre desinformación.","publicaron","publicó","两项有关虚假信息的新研究发表了。","dos nuevos estudios 是被动句主语，动词要用复数。","Se entrevistó a dos expertos. 有人称宾语标记 a，无人称句用单数。"],
+["双宾语","¿Le mandaste el contrato a Ana? Sí, ___ mandé ayer.","se lo","le lo","你把合同寄给安娜了吗？我昨天寄给她了。","le 或 les 紧接 lo、la、los、las 时改为 se，合同用 lo 指代。","Le mandé el contrato. 保留名词时仍用 le。"],
+["固定介词","¿Te acuerdas ___ la fecha de entrega?","de","a","你记得交付日期吗？","acordarse de 需要代词和介词，单纯替换成 recordar 时结构也得改。","¿Recuerdas la fecha? recordar 直接带宾语。"],
+["动词辨析","Le ___ al agente que enviara la factura.","pedí","pregunté","我请代理把发票发过来。","pedir que 表示要求对方做事。preguntar 引出想知道的信息。","Le pregunté si había enviado la factura. 我问他有没有发。"],
+["命令式","Por favor, no ___ los datos personales en el informe. (tú)","incluyas","incluye","请不要把个人信息写进报告。","否定命令式用现在虚拟式，代词放在动词前。","Inclúyelos. 把它们加进去。肯定命令代词后置。"],
+["间接引语","Ayer anunció que el plazo ___ al día siguiente. (futuro en el pasado)","vencería","venza","昨天他宣布期限将在次日届满。","从过去看将来，用条件式。这句话转述一项公告，不表达要求。","El plazo vencerá mañana. 直接说出公告内容。"],
+["重音","Todavía no sé ___ se retrasó el envío.","por qué","porque","我还不知道发货为什么延误。","间接疑问句仍保留 qué 的重音。","Se retrasó porque faltaba un documento. porque 引出原因。"],
+["连接表达","Los costes aumentaron. ___, el precio final se mantuvo estable.","Sin embargo","Por tanto","成本上升了，最终价格却保持稳定。","价格没有随成本上升，后句与预期相反。","Los costes aumentaron. Por tanto, revisamos el presupuesto. 后句是推论。"],
+["性数一致","La información y las imágenes fueron ___ por dos periodistas.","verificadas","verificados","两名记者核实了信息和图片。","两个阴性名词并列，ser 被动句的分词用阴性复数。","Han verificado las imágenes. 与 haber 连用时分词不变。"],
+["副动词","La empresa lleva tres meses ___ nuevas rutas.","buscando","buscar","公司找新航线已经三个月了。","llevar 加时长和副动词强调持续至今。","La empresa acaba de abrir una ruta. 刚刚开通一条航线。"],
+["推测","No responde al teléfono. ___ en una reunión. (conjetura sobre el presente)","Estará","Estuvo","他不接电话，可能在开会。","将来时也能表示对当下情况的推测。","Habrá olvidado el móvil. 推测已经发生的事。"]
+]

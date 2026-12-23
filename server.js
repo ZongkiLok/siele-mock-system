@@ -1,96 +1,54 @@
-#!/usr/bin/env node
-const http = require("http");
-const fs = require("fs");
-const path = require("path");
-const { URL } = require("url");
-
-const ROOT = __dirname;
-const PORT = Number(process.env.PORT || 4173);
-const MIME = {
-  ".html": "text/html; charset=utf-8",
-  ".css": "text/css; charset=utf-8",
-  ".js": "text/javascript; charset=utf-8",
-  ".json": "application/json; charset=utf-8",
-  ".txt": "text/plain; charset=utf-8",
-  ".pdf": "application/pdf",
-  ".mp3": "audio/mpeg",
-  ".m4a": "audio/mp4",
-  ".wav": "audio/wav",
-  ".webm": "audio/webm",
-  ".png": "image/png",
-  ".jpg": "image/jpeg",
-  ".jpeg": "image/jpeg",
-  ".docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-  ".doc": "application/msword",
-  ".zip": "application/zip",
-  ".rar": "application/vnd.rar",
-};
-
-function send(res, status, body, headers = {}) {
-  res.writeHead(status, headers);
-  res.end(body);
-}
-
-function safeJoin(root, requestPath) {
-  const decoded = decodeURIComponent(requestPath.split("?")[0]);
-  const target = path.normalize(path.join(root, decoded));
-  if (!target.startsWith(root)) return null;
-  return target;
-}
-
-function sanitizeFilename(name) {
-  return String(name || "")
-    .replace(/[\\/:*?"<>|]/g, "_")
-    .replace(/\s+/g, "_")
-    .slice(0, 180) || `speaking_task_${Date.now()}.webm`;
-}
-
-const server = http.createServer((req, res) => {
-  const parsed = new URL(req.url, `http://${req.headers.host}`);
-
-  if (req.method === "POST" && parsed.pathname === "/api/recordings") {
-    const chunks = [];
-    req.on("data", (chunk) => chunks.push(chunk));
-    req.on("end", () => {
-      const recordingsDir = path.join(ROOT, "recordings");
-      fs.mkdirSync(recordingsDir, { recursive: true });
-      const filename = sanitizeFilename(parsed.searchParams.get("filename"));
-      const target = path.join(recordingsDir, filename);
-      fs.writeFileSync(target, Buffer.concat(chunks));
-      send(res, 200, JSON.stringify({ ok: true, filename, path: `recordings/${filename}` }), {
-        "Content-Type": "application/json; charset=utf-8",
-      });
-    });
-    req.on("error", (error) => send(res, 500, String(error), { "Content-Type": "text/plain; charset=utf-8" }));
-    return;
+"use strict";
+const http = require("node:http");
+const fs = require("node:fs");
+const path = require("node:path");
+const port = Number(process.env.PORT || 18787);
+const origin = "http://127.0.0.1:" + port;
+const types = {html:"text/html", js:"text/javascript", css:"text/css", svg:"image/svg+xml", png:"image/png", md:"text/plain", txt:"text/plain"};
+const files = new Set(["/index.html", "/README.md", "/vendor/mespeak.js",
+  "/data/advanced-content.js", "/data/lexicon.js", "/data/reader-data.js", "/data/taller.js"]);
+for (const dir of ["brand", "css", "js"]) {
+  for (const name of fs.readdirSync(path.join(__dirname,dir))) {
+    if (/^[a-z0-9.-]+\.(js|css|svg|png)$/.test(name)) files.add("/"+dir+"/"+name);
   }
-
-  if (req.method !== "GET" && req.method !== "HEAD") {
-    send(res, 405, "Method not allowed", { "Content-Type": "text/plain; charset=utf-8" });
-    return;
-  }
-
-  const requestPath = parsed.pathname === "/" ? "/index.html" : parsed.pathname;
-  const target = safeJoin(ROOT, requestPath);
-  if (!target) {
-    send(res, 403, "Forbidden", { "Content-Type": "text/plain; charset=utf-8" });
-    return;
-  }
-  fs.stat(target, (err, stat) => {
-    if (err || !stat.isFile()) {
-      send(res, 404, "Not found", { "Content-Type": "text/plain; charset=utf-8" });
-      return;
+}
+const server = http.createServer(async (req,res)=>{
+  res.setHeader("Cache-Control","no-store");
+  res.setHeader("X-Content-Type-Options","nosniff");
+  res.setHeader("Referrer-Policy","no-referrer");
+  res.setHeader("Content-Security-Policy","default-src 'self'; connect-src 'self'; media-src 'self' blob:; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'");
+  const fail=(code)=>{res.writeHead(code);res.end()};
+  if (!["127.0.0.1:"+port,"localhost:"+port].includes(req.headers.host) ||
+      req.headers["sec-fetch-site"]==="cross-site" ||
+      (req.headers.origin && req.headers.origin!=="http://"+req.headers.host)) return fail(403);
+  try {
+    const url = new URL(req.url,origin);
+    const route = url.pathname==="/" ? "/index.html" : url.pathname;
+    if (route==="/api/reading/imports" && req.method==="GET" || route==="/api/reading/import" && req.method==="POST")
+      return await require("./reader-import.cjs")(req,res);
+    if (route==="/api/grammar" && req.method==="POST")
+      return await require("./reader-grammar.cjs")(req,res);
+    if (req.method!=="GET" && req.method!=="HEAD") return fail(405);
+    if (route==="/api/reading"){
+      let feed;
+      try {feed=require("./reader-feed.cjs")}
+      catch(e){
+        if(e.code!=="MODULE_NOT_FOUND")throw e;
+        res.setHeader("Content-Type","application/json");
+        return res.end(JSON.stringify({rows:[],setup:true}));
+      }
+      return await feed(req,res);
     }
-    const headers = { "Content-Type": MIME[path.extname(target).toLowerCase()] || "application/octet-stream" };
-    res.writeHead(200, headers);
-    if (req.method === "HEAD") {
-      res.end();
-      return;
-    }
-    fs.createReadStream(target).pipe(res);
-  });
+    if(!files.has(route))return fail(404);
+    const file=path.join(__dirname,route);
+    if(fs.realpathSync(file)!==file||!fs.statSync(file).isFile())return fail(404);
+    res.setHeader("Content-Type",types[path.extname(file).slice(1)]+"; charset=utf-8");
+    if(req.method==="HEAD")return res.end();
+    fs.createReadStream(file).on("error",()=>res.destroy()).pipe(res);
+  } catch { if(!res.headersSent)fail(500);else res.destroy() }
 });
-
-server.listen(PORT, "127.0.0.1", () => {
-  console.log(`SIELE mock system running at http://127.0.0.1:${PORT}`);
+server.listen(port,"127.0.0.1",()=>{
+  console.log("西班牙语高阶训练中心  "+origin+"/");
+  if(process.argv.includes("--open")&&process.platform==="darwin")
+    require("node:child_process").execFile("/usr/bin/open",[origin+"/"]);
 });

@@ -1,0 +1,56 @@
+/* Focus stays on the new main region after navigation. */
+.training-main:focus { outline: none; }
+:root {
+  --ink:#22252b;--muted:#60636b;--line:#dededb;--panel:#fff;--paper:#f8f8f6;
+  --nav:#29282a;--nav-2:#423f42;--accent:#962d39;--accent-2:#875d17;
+  --soft-accent:#f7e9e8;--ok:#246c4f;--danger:#a83237;--focus:#265f9a;
+  --shadow:0 6px 24px #38262810;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif
+}
+:root[data-theme=dark] {
+  --ink:#f3f1ed;--muted:#c4c3c8;--line:#47464b;--panel:#26262a;--paper:#1b1b1e;
+  --nav:#151518;--nav-2:#39393d;--accent:#ffa9ae;--accent-2:#e6bc75;
+  --soft-accent:#492d34;--ok:#79d6ac;--danger:#ff9d9d;--focus:#8dc5ff
+}
+body,button,input,textarea,select{font-family:inherit}
+body{background:var(--paper);color:var(--ink)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+:root[data-theme=dark] :is(button,input,textarea,select){background-color:var(--panel);color:var(--ink)}
+:root .training-topbar{background:var(--panel);border-bottom:1px solid var(--line);color:var(--ink);gap:12px}
+:root .training-topbar button{background:transparent;color:var(--ink);border-color:transparent;box-shadow:none}
+:root .training-topbar .brand-button{font-size:16px;letter-spacing:.015em}
+:root .training-topbar :is(.training-nav,.display-tools) button{padding:7px 9px;font-size:14px;line-height:1.4;border-radius:6px}
+:root .training-nav{gap:2px;scroll-padding-inline:8px;padding:4px 0;min-width:0}
+:root .training-topbar :is(.training-nav,.display-tools) button:is(:hover,.active,[aria-current=page]){
+  color:var(--accent);background:var(--soft-accent)
+}
+:root .training-nav button[aria-current=page]{font-weight:700}
+:root .training-nav button:focus-visible{outline-offset:-3px}
+:root button.primary,:root[data-theme=dark] button.primary{background:#962d39;color:white;border-color:#962d39}
+:root button.primary:enabled:hover,:root[data-theme=dark] button.primary:enabled:hover{background:#7b222d;color:white}
+:root .work{--ink:inherit}
+:root .work .kicker,:root .work .lesson b{color:var(--accent)}
+:root .work .prompt{border-color:var(--accent)}
+:root .work progress{accent-color:var(--accent)}
+:root .work :is(button:not(.primary):hover,button[aria-pressed=true]){color:var(--accent);background:var(--soft-accent);border-color:var(--accent)}
+.work .agenda>section,.work .agenda>aside,.training-main{min-width:0}
+.training-footer{line-height:1.7}
+:root :is(time,progress,.timer,[data-audio-time],.lesson span){font-variant-numeric:tabular-nums}
+@media screen and (max-width:1240px){
+ :root{--tool-top:116px}
+ :root .training-topbar{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:4px;padding:8px 20px 4px}
+ :root .training-nav{grid-column:1/-1;grid-row:2}
+ :root .display-tools{grid-column:2;grid-row:1}
+}
+@media screen and (max-width:650px){
+ :root .training-topbar{padding-inline:12px}
+ :root .training-topbar .brand-button{min-width:0;gap:7px;font-size:14px}
+ :root .training-topbar .brand-button strong{display:block}
+ .brand-button img{width:28px;height:28px}
+ .training-main{padding:18px 14px 32px}
+ .training-footer{padding:14px}
+ .work .lesson button{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}

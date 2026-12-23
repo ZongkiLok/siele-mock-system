@@ -1,338 +1,54 @@
-# SIELE Mock System
-
-A **local-first** SIELE B2 mock exam and study platform for reading, listening, writing, and speaking practice — runs entirely in your browser.
-
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Made with JavaScript](https://img.shields.io/badge/Made%20with-JavaScript-F7DF1E.svg)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
-
-> **Disclaimer**: This is an unofficial project. It is not affiliated with, endorsed by, or connected to SIELE, Instituto Cervantes, or any official examination body. No official exam materials are distributed in this repository.
-
----
-
-## ✨ Why This Project Exists
-
-Preparing for SIELE B2 can be expensive and frustrating. Official prep materials are limited, mock exam platforms are often paid, and most tools don't help you actually *practice* writing and speaking — they only test you.
-
-This platform combines a **complete mock exam engine** with dedicated **writing and speaking study centers** so you can test yourself AND improve your skills in one place. Everything runs locally in your browser — no account required, no data sent anywhere.
-
-## 📸 Screenshots
-
-> Add screenshots here after running the app locally.
-
-<!--
-![Home](assets/screenshots/home.png)
-![Mock Exam - Reading](assets/screenshots/mock-exam-reading.png)
-![Mock Exam - Listening](assets/screenshots/mock-exam-listening.png)
-![Writing Study Center](assets/screenshots/writing-study.png)
-![Speaking Study Center](assets/screenshots/speaking-study.png)
-![Exam Results](assets/screenshots/results.png)
--->
+# 西班牙语高阶训练中心
 
-## 🚀 Core Features
+**3.1.0 · Centro de Entrenamiento Avanzado de Español**
 
-### 📝 Mock Exam Engine
-- **15 full mock exam sets** with unified structure:
-  - Reading (Comprensión de lectura): 38 questions × 15 sets
-  - Listening (Comprensión auditiva): 32 questions × 15 sets
-  - Writing (Expresión e interacción escritas): 2 tasks × 15 sets
-  - Speaking (Expresión e interacción orales): 5 tasks × 15 sets
-- **Full exam flow**: Reading → Listening → Writing → Speaking → Results → Review
-- **Strict timed mode** (optional) that mimics real exam conditions
-- **Answer review** with correct answers, explanations, and source attribution
-- **Single-module practice**: practice any section independently
-
-### 🔊 Listening System
-- **Dual audio modes**:
-  - `file` mode: play real audio files (requires local setup)
-  - `tts` mode: browser-based Spanish TTS via Web Speech API
-- Configurable play count per listening section
-- Play, pause, resume, stop, and replay controls
-
-### ✍️ Writing Study Center
-- **30 high-scoring model essays** with B2-level reference answers
-- **Sentence-by-sentence analysis**: Chinese translation, grammar points, key vocabulary, collocations, and imitation prompts
-- **60 common expressions and collocations** — searchable, bookmarkable, copyable
-- **10 writing templates** for formal emails, complaint letters, opinion essays, forum comments, reports, and more
-- **18 topic banks**: education, work, technology, social media, environment, urban life, travel, health, consumer issues
-- **Imitation practice**: show a model sentence, hide it, write your own, then compare
-- **Essay practice area**: choose a prompt, write, auto-save, submit for review
-
-### 🎤 Speaking Study Center
-- **319 speaking practice items** across Tarea 1–5
-- **Tarea 1**: Personal questions (short/long answers) — 104 items
-- **Tarea 2**: Image description with 17 reference images
-- **Tarea 3**: Opinion expression and situational interaction — 62 items
-- **Tarea 4**: Follow-up response and opinion expansion — 55 items
-- **Tarea 5**: Comprehensive expression on social/abstract topics — 66 items
-- **Built-in recorder** using MediaRecorder API: record, pause, resume, playback, download
-- **Per-item recording storage** with preparation and response timers
-- **Model answers** with sentence-level analysis
-
-### 📚 Memory Training (Practice Box)
-Integrated into both Writing and Speaking study centers:
-- **Copy mode**: read and transcribe
-- **Memory mode**: hide original, write from memory
-- **Imitation mode**: view a model, write your own version
-- **Template rewrite mode**: apply templates to new scenarios
-- **Theme paragraph mode**: write 80–120 word paragraphs on given topics
-- **Auto-save** to browser localStorage
-- **Diff comparison**: highlights matched, missing, and extra content
-
-### 🔒 Privacy & Data
-- **100% local-first**: all data stays in your browser (localStorage)
-- No accounts, no servers, no tracking
-- Recordings are saved locally via browser download or a local Node.js server
-- You control your data — nothing leaves your machine
-
----
-
-## 🏃 Quick Start
-
-### Option 1: Open directly (recommended for quick use)
-
-```bash
-# Just open index.html in your browser
-open index.html
-```
-
-Works for reading, writing, and TTS-based listening. Recording download works. Note: auto-saving recordings to the `recordings/` folder requires Option 2.
-
-### Option 2: Run with local server (recommended for full features)
-
-```bash
-# Start the local server
-node server.js
-
-# Open in browser
-open http://127.0.0.1:4173
-```
-
-The local server enables auto-saving recordings to the `recordings/` directory and serving audio files from `assets/audio/`.
-
-### Option 3: GitHub Pages
-
-This project is ready for GitHub Pages deployment:
-
-1. Go to your repository **Settings → Pages**
-2. Set **Source** to `main` branch, root directory
-3. Click **Save**
-4. Access at `https://<your-username>.github.io/siele-mock-system/`
-
-> **Note**: GitHub Pages serves static files only. The recording auto-save feature (`/api/recordings`) won't work on Pages. Download recordings manually instead. TTS listening works fine.
-
----
-
-## 📁 Project Structure
-
-```
-siele-mock-system/
-├── index.html                 # Main entry point
-├── server.js                  # Local Node.js server for recording save
-├── css/
-│   └── style.css              # All styles
-├── js/
-│   ├── app.js                 # App initialization and navigation
-│   ├── exam-engine.js         # Mock exam flow, set selection, results
-│   ├── data-loader.js         # Data loading from JSON/generated-data
-│   ├── audio-player.js        # Audio playback (file + TTS)
-│   ├── recorder.js            # MediaRecorder for speaking practice
-│   ├── storage.js             # localStorage read/write
-│   ├── practice-box.js        # Copy/memory/imitation practice component
-│   ├── writing-study.js       # Writing Study Center UI
-│   ├── speaking-study.js      # Speaking Study Center UI
-│   └── generated-data.js      # Inline data for direct HTML open
-├── data/
-│   ├── exam_sets.json         # 15 exam set definitions
-│   ├── reading.json           # Reading tasks (75 tareas, 570 questions)
-│   ├── listening.json         # Listening tasks (90 tareas, 480 questions)
-│   ├── writing.json           # Writing tasks (30 tasks)
-│   ├── speaking.json          # Speaking tasks (75 tasks)
-│   ├── writing_models.json    # 30 model essays
-│   ├── writing_lessons.json   # Writing lesson types
-│   ├── writing_phrase_bank.json   # 60 expressions & collocations
-│   ├── writing_templates.json     # 10 writing templates
-│   ├── writing_themes.json        # 18 topic banks
-│   ├── writing_sentence_analysis.json  # Sentence-level essay analysis
-│   ├── writing_practice.json     # Imitation & essay practice data
-│   ├── speaking_study.json       # 319 speaking practice items
-│   ├── speaking_models.json      # Speaking model answers
-│   ├── speaking_sentence_analysis.json  # 2346 sentence analyses
-│   ├── speaking_phrase_bank.json  # Speaking expressions
-│   ├── speaking_templates.json    # 5 speaking templates
-│   ├── speaking_themes.json       # 19 speaking topics
-│   ├── audio_sources.json     # Audio file/TTS mapping
-│   ├── manifest.json          # Data manifest
-│   ├── *.md                   # Quality reports
-│   └── *_pending_review.json  # Materials pending review
-├── assets/
-│   ├── images/                # UI and exam images
-│   └── speaking/images/       # Tarea 2 reference images (17 images)
-├── recordings/                # User recordings (gitignored)
-├── scripts/
-│   ├── build_data.py          # Main data build script
-│   ├── build_15_sets.py       # 15-set exam generator
-│   ├── build_writing_study.py # Writing study data builder
-│   ├── build_speaking_study.py # Speaking study data builder
-│   ├── build_tarea_data.py    # Tarea-specific data builder
-│   └── sanitize_for_public.py # Pre-release sanitization script
-├── .gitignore
-├── LICENSE
-├── README.md
-└── FIX_REPORT.md
-```
-
----
-
-## 🎯 How to Import Your Own Materials
-
-This project comes with AI-generated sample questions for all 15 exam sets. The writing and speaking study centers also contain model answers, expressions, and templates. **No official SIELE exam materials are distributed in this repository.**
-
-### Add your own audio files
-
-Place your audio files in `assets/audio/`. They will be ignored by git (already in `.gitignore`).
-
-### Add your own exam data
-
-Edit the JSON files in `data/` or use the build scripts:
-
-```bash
-cd scripts
-python3 build_data.py
-```
-
-### Import your own study materials
-
-For writing and speaking study centers:
-1. Prepare your content in Markdown or structured text
-2. Modify `scripts/build_writing_study.py` or `scripts/build_speaking_study.py`
-3. Run the build script to regenerate data
-
----
+选好今天的学习时间、目标和考试日期，从首页进入第一项练习。系统按到期生词、错题和近期练习记录安排任务，无需注册。
 
-## ⚙️ How Features Work
+## 打开训练中心
 
-### Listening TTS
+- [下载 main 当前版本的 ZIP](https://github.com/ZongkiLok/siele-mock-system/archive/refs/heads/main.zip)，解压后双击 `index.html` 即可离线学习。浏览器可能限制本地文件的麦克风权限和存储。
+- 在 Mac 上建议安装 [Node.js](https://nodejs.org/) 22 或更新版本，再双击 `启动学习.command`。默认浏览器将打开 http://127.0.0.1:18787/ 。关掉启动窗口会停止服务。没有 Node.js 时，启动器改用离线页面。
+- 也可以在 Windows 或 Mac 的项目目录运行 `node server.js`，再打开上面的地址。核心功能无需下载 npm 依赖。
+- [旧版安装包 v1.1.0](https://github.com/ZongkiLok/siele-mock-system/releases/tag/v1.1.0) 与本页源码版本不同。更换浏览器、端口或打开方式会切换存储空间，升级前请备份。
 
-When a listening task has no local audio file, the system falls back to browser TTS:
+## 练习与复盘
 
-```json
-{
-  "audioMode": "tts",
-  "ttsText": "Texto completo del audio en español...",
-  "ttsLang": "es-ES"
-}
-```
+在「词汇库」按级别背诵，点西语词条收藏。到「复习」翻面并评价记忆情况。在「语法」答错后，可以到「错题」订正。「动词变位」支持按人称、时态练习和变位反查。写作工作台会保存草稿，可查看历史版本。
 
-The Web Speech API is used with `es-ES` by default. The browser will select the best available Spanish voice. Play count limits still apply.
+在「SIELE」选择 Global、组合或单项，再选一组练习。限时模式按模块倒计时，听力每条最多播放两次。需要查看文字稿时请使用自由练习或听力工作台。提交后可查看答案和复盘。这里按答对项统计，听力的多选题会拆成多个计分项，不折算官方分数或 CEFR 等级。
 
-### Speaking Recorder
+系统检测本机西语声音，找不到合适声音时使用随附的 meSpeak 离线合成器。内置声音较机械，可在听力工作台切换速度、逐句暂停、重听和听写。口语练习首次录音需要允许浏览器访问麦克风。两次录音可以分别回放或下载，录音保存在浏览器 IndexedDB，服务器没有录音上传接口。
 
-Uses the browser's `MediaRecorder API`. Each speaking task has:
-- Preparation countdown timer
-- Response countdown timer
-- Start / Pause / Resume / Stop controls
-- Playback and download as `.webm`
-- Auto-save to `recordings/` when running `server.js`
+## 练习内容与限制
 
-### Writing Study Center Workflow
+本项目独立制作，与 SIELE 官方没有隶属关系。模拟题由 AI 生成，适合熟悉答题流程。材料间有大量重复，尚未完成逐题语言审校。不能把 13 组练习当作 13 套独立、等值的考试。
 
-1. **Browse** model essays, expressions, templates, and topic banks
-2. **Practice** using the built-in Practice Box (copy, memory, imitation modes)
-3. **Write** essays on practice prompts with auto-save
-4. **Review** with side-by-side comparison against model answers
-5. All practice history saved in localStorage
+| 模块 | 当前内容 |
+| --- | --- |
+| 模拟练习 | 编号 03 至 15，每组阅读 5、听力 6、写作 2、口语 5 个任务 |
+| 阅读 | 共 494 条题目记录，按题干去重为 30 种，按题干和选项组合去重为 62 种 |
+| 听力 | 共 416 条题目记录，按题干或题干与选项组合去重均为 32 种。每组 32 题，共 34 个计分项 |
+| 写作 | 26 项套题任务，另有 50 项专项练习，其中 20 项附 B2、C1 两版范文 |
+| 口语 | 65 项模拟任务，附 AI 参考回答 |
+| 语言学习 | 8 篇原创精读、24 道语法语境练习、6,150 条 A1 至 C1 词汇。等级为学习建议 |
 
-### Speaking Study Center Workflow
+## 导入与联网功能
 
-1. **Select** a Tarea and speaking item from the horizontal carousel
-2. **Study** the question, reference image (Tarea 2), and model answer
-3. **Analyze** sentence-by-sentence breakdowns with grammar and expression notes
-4. **Record** your response with preparation/response timers
-5. **Practice** with copy, memory, and imitation modes
-6. **Review** recordings and track progress
+在本地服务中打开「长篇阅读 → 我的导入」，拖入 UTF-8 TXT、Markdown 或 DOCX。文本上限为 1 MB，Word 上限为 20 MB，Word 解析需要 Python 3。可以选词查义、划线、记笔记。相同文档不会重复保存，题目识别效果取决于排版。
 
----
+- 内置精读和词典可以离线使用。若要在「新文章」更新新闻，在目录执行一次 `npm ci --ignore-scripts` 并重启服务。更新调用 curl 请求 [The Conversation 西语订阅源](https://theconversation.com/es/articles.atom)，取决于网络和来源可用性。默认关闭自动更新。
+- 可选长句分析需要另行配置 Python 环境、spaCy 西语模型和本机翻译模型，详见 `reader-grammar.cjs` 和 `scripts/grammar.py`。未附带这些模型。缺少模型时仍可用词典，无法提供完整句法与整句翻译。
 
-## 🛡️ Data Privacy
+## 备份与隐私
 
-- **No data collection**: This app does not collect, transmit, or store any user data on external servers.
-- **Browser-only storage**: All practice history, answers, drafts, and settings are stored in your browser's `localStorage`.
-- **Local recordings**: Speaking recordings are saved to your local `recordings/` directory (when using the Node.js server) or downloaded to your computer.
-- **No analytics, no cookies, no tracking**.
+「资料 → 保存学习档案到本机」导出包含录音和文字记录的 `.esbackup`。在目标浏览器通过「恢复档案」导入，确认后刷新。档案未加密，请自行保管。只需要文字记录时选「导出 JSON」。导入的文章另存于 `data/reading-imports-local.json`，更新程序前请单独备份。清除网站数据可能丢失学习记录。
 
----
+当前发布文件不含真实题库、个人文章、用户录音或学习档案。请勿提交自用材料、缓存、备份或录音。
 
-## 📜 License & Copyright
+## 来源和许可
 
-### Source Code
+自有程序代码沿用 [MIT](LICENSE)。随附 [meSpeak 2.0.2](https://www.npmjs.com/package/mespeak/v/2.0.2) 与西语规则由 Norbert Landsteiner、Mikola Lysenko 等基于 speak.js 和 eSpeak 开发，组合发行遵循 [GPL v3](vendor/COPYING.txt)。[conjugate-esp](data/conjugate-esp-LICENSE.txt)、[fast-diff](data/fast-diff-LICENSE.txt) 和 [Lucide](data/lucide-license.txt) 的许可单独保留。阅读中的变位索引由 conjugate-esp 生成。
 
-The source code in this repository is licensed under the [MIT License](LICENSE).
+词汇及阅读词典中来自[中文维基词典贡献者](https://zh.wiktionary.org/wiki/Category:西班牙語詞元)的释义经 [Kaikki](https://kaikki.org/zhwiktionary/) 提取、简繁转换、筛选、补充和修订，词库按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 分享。可按西语词头查询原词条历史。分级参考[塞万提斯学院课程计划](https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/indice.htm)、[wordfreq](https://github.com/rspeer/wordfreq) 和 [FrequencyWords](https://github.com/hermitdave/FrequencyWords)。
 
-### Content Disclaimer
-
-- The exam questions, model answers, expressions, templates, and study materials in `data/` are **AI-generated** or adapted from publicly available language-learning resources. They are meant for educational practice and do not represent official SIELE exam content.
-- **No official SIELE, DELE, or Instituto Cervantes exam materials are distributed in this repository.**
-- User-imported exam materials, audio files, images, and third-party content are **not** covered by the MIT License. Users are responsible for ensuring their imported materials comply with applicable copyright laws.
-- This project does not provide official scoring or certification.
-
-### Third-Party Content
-
-If you believe any content in this repository infringes your copyright, please open an issue for prompt removal.
-
----
-
-## 🗺️ Roadmap
-
-- [ ] Add dark mode support
-- [ ] Add Spanish-English bilingual interface toggle
-- [ ] Export practice history and results
-- [ ] Add more Tarea 2 images
-- [ ] Performance score tracking and visualization
-- [ ] Add vocabulary flashcards with spaced repetition
-- [ ] Mobile-optimized responsive layout
-- [ ] PWA support for offline use
-- [ ] Community-contributed question sets
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome! This project is especially suited for:
-
-- **Spanish learners**: Report bugs, suggest improvements, contribute practice questions
-- **Language teachers**: Add pedagogical insights to sentence analyses, improve model answers
-- **Developers**: Improve UI/UX, add features, optimize performance
-
-Please open an issue first to discuss your ideas. See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines (coming soon).
-
----
-
-## ⭐ Support This Project
-
-If this project helps you prepare for SIELE or build your own language-learning tools, consider giving it a star ⭐ — it helps others discover it too!
-
----
-
-## 🏷️ Suggested GitHub Topics
-
-`siele` `spanish-learning` `language-learning` `exam-prep` `mock-exam` `javascript` `tts` `speaking-practice` `writing-practice` `local-first` `b2` `spanish` `web-speech-api` `mediarecorder` `html`
-
----
-
-## 📋 FAQ
-
-**Q: Is this an official SIELE platform?**
-A: No. This is an unofficial, community-built study tool. It is not affiliated with SIELE, Instituto Cervantes, or any examination authority.
-
-**Q: Does it score my exam automatically?**
-A: The system auto-scores reading and listening (multiple choice). Writing and speaking require self-assessment. No official scoring is provided.
-
-**Q: Can I use this without internet?**
-A: Yes! Once loaded, the entire app works offline. Only TTS voice downloads may require an initial internet connection.
-
-**Q: Where are the audio files?**
-A: Audio files are not included in this repository (they are copyrighted exam materials). The system uses browser TTS for listening practice. You can add your own audio files locally — see [How to Import Your Own Materials](#-how-to-import-your-own-materials).
-
-**Q: Does this work on mobile?**
-A: Basic functionality works on mobile browsers. Full optimization for mobile is on the roadmap.
+©ZongkiLok

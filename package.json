@@ -1,0 +1,8 @@
+{
+  "name":"siele-mock-system",
+  "version":"3.1.0",
+  "private":true,
+  "engines":{"node":">=22"},
+  "scripts":{"start":"node server.js","test":"node --test"},
+  "optionalDependencies":{"fast-xml-parser":"5.12.1","htmlparser2":"10.1.0"}
+}
