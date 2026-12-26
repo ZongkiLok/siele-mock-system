@@ -4,6 +4,14 @@
     const data = window.SIELE_DATA;
     window.centroDesktop = document.documentElement.hasAttribute("data-desktop");
     window.centroLocal = !window.centroDesktop && location.protocol === "http:" && ["127.0.0.1","localhost"].includes(location.hostname);
+    for (const task of data.listening.tasks) {
+      const track = window.SpanishTracks?.[task.id];
+      const item = task.audioItems?.[0];
+      if (!track || !item || task.origin !== "ai_generated_full") continue;
+      const [file, cues, voiceLabel] = track;
+      Object.assign(item, {audioMode:"file", audioPath:"audio-es/"+file,
+        cues, voiceLabel, originalPath:null, textOnly:false});
+    }
     const engine = new window.SieleExamEngine(app, data);
     const center = new window.SpanishAdvancedTrainingCenter(app, data, engine);
     if(window.centroLocal){

@@ -104,10 +104,10 @@
       this.timer = null;
       if (this.listeningAudio) {
         this.listeningAudio.pause();
+        this.listeningAudio.saveProgress?.();
         this.listeningAudio = null;
       }
       this.recorders = [];
-      window.SpanishVoice.stop();
     }
 
     show(page, options = {}) {
@@ -247,26 +247,23 @@
       const audioItem = selected?.audioItems?.[0] || {};
       const transcript = audioItem.transcript || audioItem.ttsText || "";
       const transcriptVisible = !!this.options.transcript;
-      const speed = read("listeningRate", 0.9);
+      const isSynth = audioItem.cues?.length > 0;
+      const rates = [0.75, 0.85, 0.9, 1, 1.1, 1.25, 1.5];
+      const preferred = read("listeningRate", 1);
+      const speed = rates.includes(preferred) ? preferred : 1;
       this.shell(`
-        <header class="module-head"><div><p class="eyebrow">ESCUCHA ACTIVA</p><h1>听力工作台</h1><p>盲听 → 听写 → 逐句重听 → 文字稿核对 → 复述。</p></div><button data-complete-module="listening">标记今日听力完成</button></header>
+        <header class="module-head"><div><p class="eyebrow">ESCUCHA ACTIVA</p><h1>听力工作台</h1><p>先盲听一遍。听不清的地方可以逐句重听，或用 A–B 循环。</p></div><button data-complete-module="listening">标记今日听力完成</button></header>
         <div class="workspace-grid listening-workspace">
           <aside class="workspace-sidebar"><label class="search-field">搜索<input type="search" data-listening-search></label><div class="item-list compact" data-listening-list>${this.listeningList(tasks, selected.id)}</div></aside>
           <section class="listening-pane">
-            <header class="content-title"><div><span class="tag">${esc(selected.level)}</span><span class="tag">本机西语朗读</span><h2>${esc(selected.title)}</h2><p>${esc(selected.instructions)}</p></div></header>
-            <div class="audio-lab">
-              <div class="loop-controls">
-                <button data-say="play" class="primary">播放</button><button data-say="stop">回到开头</button>
-                <button data-say="prev">上一句</button><button data-say="repeat">重听本句</button>
-                <button data-say="next">下一句</button>
-                <label><input type="checkbox" data-single>逐句暂停</label>
-              </div>
-              <div class="speed-controls">${[0.75,0.85,0.9,1,1.1,1.25].map(r=>`<button data-rate="${r}" aria-pressed="${r===speed}" class="${r===speed?'active':''}">${r}×</button>`).join("")}</div>
-              <p role="status" data-current></p>
-              <p class="meta" data-voice-status></p>
-            </div>
+            <header class="content-title"><div><span class="tag">${esc(selected.level)}</span><span class="tag">${esc(audioItem.voiceLabel ? "西班牙西语 · "+audioItem.voiceLabel+"合成 · 离线" : isSynth ? "离线合成" : "本地音频")}</span><h2>${esc(selected.title)}</h2><p>${esc(selected.instructions)}</p></div></header>
+            ${audioItem.audioMode === "file" ? `<div class="audio-lab"><audio preload="metadata" src="${esc(audioItem.audioPath)}" data-lab-audio></audio><div class="audio-main-controls"><button class="primary" data-audio-play>播放</button><input type="range" min="0" max="1000" value="0" data-audio-seek aria-label="音频进度"><span data-audio-time>00:00 / 00:00</span></div><div class="speed-controls" role="group" aria-label="播放倍速">${rates.map((rate) => `<button data-rate="${rate}" class="${rate === speed ? "active" : ""}" aria-pressed="${rate === speed}">${rate}×</button>`).join("")}</div>
+              ${isSynth ? `<div class="loop-controls"><button data-restart>回到开头</button><button data-skip="-1">上一句</button><button data-skip="0">重听本句</button><button data-skip="1">下一句</button><button data-single aria-pressed="false">逐句暂停：关</button><span data-cue></span></div>` : ""}
+
+              <p data-audio-error role="status" hidden></p>
+              <div class="loop-controls"><button data-set-a>设 A 点</button><button data-set-b>设 B 点</button><button data-loop>AB 循环：关</button><button data-repeat-five>重听前 5 秒</button><span data-ab-status>A — / B —</span></div></div>` : "<p>缺少离线音轨，请重新下载完整安装包。</p>"}
             <section class="dictation-panel"><h3>听写</h3><textarea rows="9" data-dictation aria-label="本题听写输入" placeholder="第一次不看文字稿…">${esc(read("dictations", {})[selected.id] || "")}</textarea><div class="inline-actions"><button data-compare-transcript>对照文字稿</button><button data-clear-dictation>清空本题听写</button><span data-dictation-score role="status"></span></div></section>
-            <section class="transcript-panel"><div class="section-heading"><h3>文字稿（首次默认隐藏）</h3><button data-toggle-transcript>${transcriptVisible ? "隐藏" : "显示"}</button></div>${transcriptVisible ? `<label>高亮关键词<input data-transcript-keyword placeholder="p. ej. trabajo"></label><div class="transcript-text" data-transcript-text>${esc(transcript).replace(/\n/g, "<br>")}</div><p><strong>跟读：</strong>选择 2—3 句，暂停后模仿重音与连读。</p><p><strong>听后复述：</strong>不看原文，用 60—90 秒说出人物、变化、原因与结果。</p>` : "<p class='hidden-transcript'>完成至少一轮盲听和听写后再显示。</p>"}</section>
+            <section class="transcript-panel"><div class="section-heading"><h3>文字稿（首次默认隐藏）</h3><button data-toggle-transcript>${transcriptVisible ? "隐藏" : "显示"}</button></div><div data-text-body ${transcriptVisible ? "" : "hidden"}><label>高亮关键词<input data-transcript-keyword placeholder="p. ej. trabajo"></label><div class="transcript-text" data-transcript-text>${esc(transcript).replace(/\n/g, "<br>")}</div><p><strong>跟读：</strong>选择 2—3 句，暂停后模仿重音与连读。</p><p><strong>听后复述：</strong>不看原文，用 60—90 秒说出人物、变化、原因与结果。</p></div><p data-text-placeholder ${transcriptVisible ? "hidden" : ""}>完成至少一轮盲听和听写后再显示。</p></section>
           </section>
         </div>`);
       this.bindComplete("listening", 20);
@@ -274,7 +271,7 @@
     }
 
     listeningList(tasks, selectedId) {
-      return tasks.map((item) => `<button data-listening-id="${item.id}" class="${item.id === selectedId ? "active" : ""}"><strong>${esc(item.title)}</strong><span>Tarea ${item.taskNumber} · 本机合成</span></button>`).join("");
+      return tasks.map((item) => `<button data-listening-id="${item.id}" class="${item.id === selectedId ? "active" : ""}"><strong>${esc(item.title)}</strong><span>Tarea ${item.taskNumber} · ${esc(item.audioItems?.[0]?.voiceLabel || (item.audioItems?.[0]?.cues?.length ? "合成" : "原声"))}</span></button>`).join("");
     }
 
     bindListening(tasks, selected, audioItem, transcript, transcriptVisible, speed) {
@@ -293,9 +290,18 @@
       });
       const dictation = this.app.querySelector("[data-dictation]");
       dictation?.addEventListener("input", () => { const all = read("dictations", {}); all[selected.id] = dictation.value; write("dictations", all); });
-      this.app.querySelector("[data-toggle-transcript]")?.addEventListener("click", () => this.show("listening", { id: selected.id, transcript: !transcriptVisible }));
+      const toggle = this.app.querySelector("[data-toggle-transcript]");
+      toggle.setAttribute("aria-expanded", transcriptVisible);
+      toggle.onclick = () => {
+        transcriptVisible = !transcriptVisible;
+        toggle.setAttribute("aria-expanded", transcriptVisible);
+        toggle.textContent = transcriptVisible ? "隐藏" : "显示";
+        this.app.querySelector("[data-text-body]").hidden = !transcriptVisible;
+        this.app.querySelector("[data-text-placeholder]").hidden = transcriptVisible;
+      };
       this.app.querySelector("[data-compare-transcript]")?.addEventListener("click", () => {
-        const report=workshop.compare(transcript,dictation.value);
+        const spoken = text => text.replace(/^(Laura|Diego|Persona [1-4]|Ana|Periodista):\s*/gm,"");
+        const report=workshop.compare(spoken(transcript),spoken(dictation.value));
         this.app.querySelector("[data-dictation-score]").textContent=report;
         if(/(?:漏词|替换|多写|分音符) [1-9]/.test(report))this.logError("listening",selected.id,report.slice(0,140));
       });
@@ -304,62 +310,115 @@
         const node = this.app.querySelector("[data-transcript-text]"); const query = event.target.value.trim();
         node.innerHTML = query ? esc(transcript).replace(new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "gi"), "<mark>$1</mark>").replace(/\n/g, "<br>") : esc(transcript).replace(/\n/g, "<br>");
       });
-      this.bindTtsLab(transcript,speed);
+      if (audioItem.audioMode === "file") this.bindAudioLab(audioItem, speed);
     }
 
-    bindTtsLab(text,rate) {
-      const synth=window.SpanishVoice;
-      const get=sel=>this.app.querySelector(sel);
-      const status=get("[data-current]");
-      const play=get('[data-say="play"]');
-      const single=get("[data-single]");
-      const lines=[];
-      for (const line of text.split("\n")) {
-        const m=line.match(/^(Laura|Diego|Persona [1-4]|Ana|Periodista): (.+)$/);
-        const speaker={"Laura":0,"Ana":0,"Diego":1,"Periodista":1,"Persona 1":0,"Persona 2":1,"Persona 3":2,"Persona 4":3}[m?.[1]] || 0;
-        for(const sentence of (m?m[2]:line).split(/(?<=[.?!])\s+/)) {
-          if(sentence.trim()) lines.push({sentence,speaker});
-        }
-      }
-      let i=0, seq=0, running=false, ended=false;
-      const paint=()=>{
-        status.textContent=`第 ${i+1} / ${lines.length} 句`;
-        play.textContent=running?"停止本句":ended?"重新播放":"播放";
-        get('[data-say="prev"]').disabled=i===0;
-        get('[data-say="next"]').disabled=i===lines.length-1;
+    bindAudioLab(item, speed) {
+      const audio = this.app.querySelector("[data-lab-audio]");
+      if (!audio) return;
+      this.listeningAudio = audio;
+      const key="seek:"+item.audioPath;
+      audio.addEventListener("loadedmetadata",()=>{const t=read(key,0);if(t>0&&t<audio.duration-1)audio.currentTime=t},{once:true});
+      audio.saveProgress = () => write(key, audio.ended ? 0 : audio.currentTime);
+      let mark=0;
+      audio.addEventListener("timeupdate",()=>{if(Math.abs(mark-audio.currentTime)>2){mark=audio.currentTime;write(key,mark)}});
+      audio.onended=()=>write(key,0);
+      const play = this.app.querySelector("[data-audio-play]"); const seek = this.app.querySelector("[data-audio-seek]"); const time = this.app.querySelector("[data-audio-time]");
+      const cues = item.cues || [];
+      let single = false, stopAt = Infinity;
+      let a = null; let b = null; let loop = false;
+      const get = selector => this.app.querySelector(selector);
+      const position = () => Math.max(0, cues.findLastIndex(t => t <= audio.currentTime + 0.01));
+      const setBoundary = () => {
+        stopAt = single && !loop ? (cues[position() + 1] ?? Infinity) - 0.13 : Infinity;
       };
-      function stop(){
-        seq++;
-        running=false;
-        synth.stop();
-        paint();
-      }
-      function speak(n){
-        stop();
-        i=Math.max(0,Math.min(n,lines.length-1));
-        const item=lines[i], token=seq;
-        const u={text:item.sentence,rate};
-        running=true;ended=false;paint();
-        u.onend=()=>{
-          if(token!==seq||!status.isConnected)return;
-          ended=true;running=false;paint();
-          if(i+1<lines.length){
-            play.textContent="播放下一句";
-            if(!single.checked)setTimeout(()=>{if(token===seq&&status.isConnected&&!single.checked)speak(i+1)},400);
-          }
-        };
-        u.onerror=()=>{if(token===seq&&status.isConnected){running=false;paint();status.textContent="朗读失败，请检查系统西语语音。"}};
-        synth.play(u,item.speaker);
-      }
-      const actions={play:()=>running?stop():speak(ended?(i+1)%lines.length:i),stop:()=>{i=0;ended=false;stop()},prev:()=>speak(i-1),next:()=>speak(i+1),repeat:()=>speak(i)};
-      this.app.querySelectorAll("[data-say]").forEach(b=>b.onclick=actions[b.dataset.say]);
-      this.app.querySelectorAll("[data-rate]").forEach(b=>b.onclick=()=>{
-        rate=Number(b.dataset.rate);write("listeningRate",rate);
-        this.app.querySelectorAll("[data-rate]").forEach(x=>{x.classList.toggle("active",x===b);x.setAttribute("aria-pressed",x===b)});
-        if(running)speak(i);
+      const setSpeed = rate => {
+        audio.preservesPitch = true;
+        audio.defaultPlaybackRate = audio.playbackRate = rate;
+        this.app.querySelectorAll("[data-rate]").forEach(button => {
+          const active = Number(button.dataset.rate) === rate;
+          button.classList.toggle("active", active);
+          button.setAttribute("aria-pressed", active);
+        });
+      };
+      setSpeed(speed);
+      const warn = msg => {
+        const node = get("[data-audio-error]");
+        if (node) { node.hidden = false; node.textContent = msg; }
+      };
+      const start = () => audio.play().catch(e => {
+        if (e.name !== "AbortError" && this.listeningAudio === audio) warn("无法播放，请检查本地音频文件。");
       });
-      synth.refresh();
-      paint();
+      audio.addEventListener("error", () => {
+        if (this.listeningAudio !== audio) return;
+        warn("音轨无法加载，请检查离线资源是否完整。");
+      });
+      const setLoop = on => {
+        loop = on;
+        get("[data-loop]").textContent = on ? "AB 循环：开" : "AB 循环：关";
+        setBoundary();
+      };
+      if (cues.length) {
+        get("[data-restart]").onclick = () => {
+          setLoop(false);
+          audio.currentTime = 0;
+          write(key, 0);
+          setBoundary();
+          start();
+        };
+        const label = get("[data-cue]");
+        const paint = () => {
+          const i = position();
+          label.textContent = `第 ${i+1} / ${cues.length} 句`;
+          get('[data-skip="-1"]').disabled = i === 0;
+          get('[data-skip="1"]').disabled = i === cues.length - 1;
+        };
+        paint();
+        audio.addEventListener("seeked", () => { if (audio.isConnected) { setBoundary(); paint(); } });
+        audio.addEventListener("timeupdate", () => { if (audio.isConnected) paint(); });
+        const tick = () => {
+          if (audio.paused || !audio.isConnected) return;
+          if (audio.currentTime >= stopAt) {
+            audio.pause();
+            return;
+          }
+          frame = requestAnimationFrame(tick);
+        };
+        let frame;
+        audio.addEventListener("play", () => {
+          cancelAnimationFrame(frame);
+          if (single && audio.currentTime >= stopAt) audio.currentTime = stopAt + 0.13;
+          setBoundary();
+          tick();
+        });
+        get("[data-single]").onclick = e => {
+          single = !single;
+          if (single) setLoop(false);
+          e.currentTarget.setAttribute("aria-pressed", single);
+          e.currentTarget.textContent = single ? "逐句暂停：开" : "逐句暂停：关";
+          setBoundary();
+        };
+        this.app.querySelectorAll("[data-skip]").forEach(button => button.onclick = () => {
+          setLoop(false);
+          audio.currentTime = cues[position() + Number(button.dataset.skip)] ?? 0;
+          setBoundary();
+          paint();
+          start();
+        });
+      }
+      const update = () => {
+        const duration = Number.isFinite(audio.duration) ? audio.duration : 0; seek.value = duration ? Math.round(audio.currentTime / duration * 1000) : 0; time.textContent = `${formatTime(audio.currentTime)} / ${formatTime(duration)}`;
+        if (loop && !audio.paused && audio.currentTime >= b) audio.currentTime = a;
+      };
+      play.addEventListener("click", () => { if (audio.paused) start(); else audio.pause(); });
+      audio.addEventListener("play", () => { play.textContent = "暂停"; }); audio.addEventListener("pause", () => { play.textContent = "播放"; }); audio.addEventListener("timeupdate", update); audio.addEventListener("loadedmetadata", update);
+      seek.addEventListener("input", () => { if (Number.isFinite(audio.duration)) audio.currentTime = Number(seek.value) / 1000 * audio.duration; });
+      this.app.querySelectorAll("[data-rate]").forEach((button) => button.addEventListener("click", () => { const rate = Number(button.dataset.rate); setSpeed(rate); write("listeningRate", rate); }));
+      const status = () => { this.app.querySelector("[data-ab-status]").textContent = `A ${a === null ? "—" : formatTime(a)} / B ${b === null ? "—" : formatTime(b)}`; };
+      this.app.querySelector("[data-set-a]").addEventListener("click", () => { a = audio.currentTime; if (b !== null && b <= a) { b = null; setLoop(false); } status(); });
+      this.app.querySelector("[data-set-b]").addEventListener("click", () => { if (a === null) return alert("请先设置 A 点。"); if (audio.currentTime <= a) return alert("B 点必须在 A 点之后。"); b = audio.currentTime; status(); });
+      this.app.querySelector("[data-loop]").addEventListener("click", (event) => { if (a === null || b === null) return alert("请先设置 A/B 点。"); if (single) get("[data-single]").click(); setLoop(!loop); if (loop) { audio.currentTime = a; start(); } });
+      this.app.querySelector("[data-repeat-five]").addEventListener("click", () => { audio.currentTime = Math.max(0, audio.currentTime - 5); setBoundary(); start(); });
     }
 
     renderLexicon() {

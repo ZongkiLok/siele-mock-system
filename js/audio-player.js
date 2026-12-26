@@ -10,19 +10,15 @@
     constructor(container, item) {
       this.container = container;
       this.item = item;
-      this.mode = item.audioMode || (item.audio ? "file" : "tts");
       this.limit = Number(item.playLimit ?? 2);
       this.playCount = window.SieleStorage.getAudioPlayCount(item.id);
       this.startedThisRun = false;
-      this.utterance = null;
-      this.ttsState = "idle";
       this.render();
     }
 
     render() {
       this.container.innerHTML = "";
-      if (this.mode === "tts") this.renderTts();
-      else this.renderFile();
+      this.renderFile();
     }
 
     renderFile() {
@@ -34,6 +30,8 @@
       button.className = "primary";
       const range = document.createElement("input");
       range.type = "range";
+      range.disabled = !!this.item.strict;
+      range.setAttribute("aria-label","音频进度");
       range.min = "0";
       range.max = "1000";
       range.value = "0";
@@ -56,7 +54,7 @@
 
       button.addEventListener("click", () => this.toggleFile());
       range.addEventListener("input", () => {
-        if (Number.isFinite(audio.duration) && audio.duration > 0) {
+        if (!this.item.strict && Number.isFinite(audio.duration) && audio.duration > 0) {
           audio.currentTime = (Number(range.value) / 1000) * audio.duration;
         }
       });
@@ -71,37 +69,9 @@
         this.updateFile();
       });
       audio.addEventListener("error", () => {
-        note.textContent = "音频无法播放。若是 WMA 文件，请查看 README 中的兼容性说明。";
+        if (!this.destroyed) this.fileError();
       });
       this.updateFile();
-    }
-
-    renderTts() {
-      const wrapper = document.createElement("div");
-      wrapper.className = "tts-player";
-      wrapper.innerHTML = `
-        <div class="tts-head">
-          <strong>本题使用机器朗读</strong>
-          <span class="tag">语言 ${this.item.ttsLang || "es-ES"}</span>
-        </div>
-        <div class="tts-controls">
-          <button type="button" class="primary" data-tts="play">播放朗读</button>
-          <button type="button" data-tts="pause">暂停朗读</button>
-          <button type="button" data-tts="resume">继续朗读</button>
-          <button type="button" data-tts="stop">停止朗读</button>
-          <button type="button" data-tts="replay">重新播放</button>
-        </div>
-        <div class="audio-note" data-role="tts-note"></div>
-      `;
-      if (this.item.strict) wrapper.querySelectorAll("[data-tts]:not([data-tts=play])").forEach(b=>b.hidden=true);
-      this.container.appendChild(wrapper);
-      this.note = wrapper.querySelector("[data-role='tts-note']");
-      wrapper.querySelector("[data-tts='play']").addEventListener("click", () => this.playTts(false));
-      wrapper.querySelector("[data-tts='pause']").addEventListener("click", () => this.pauseTts());
-      wrapper.querySelector("[data-tts='resume']").addEventListener("click", () => this.resumeTts());
-      wrapper.querySelector("[data-tts='stop']").addEventListener("click", () => this.stopTts(false));
-      wrapper.querySelector("[data-tts='replay']").addEventListener("click", () => this.playTts(true));
-      this.updateTtsNote();
     }
 
     canStartPlayback() {
@@ -114,100 +84,65 @@
       return true;
     }
 
-    toggleFile() {
-      if (!this.audio) return;
+    fileError() {
+      if (this.startedThisRun) {
+        this.startedThisRun = false;
+        window.SieleStorage.setAudioPlayCount(this.item.id, --this.playCount);
+      }
+      this.failed = true;
+      this.button.disabled = false;
+      this.button.textContent = "重试";
+      this.note.textContent = "音频无法播放，请检查本地文件。此次不计入播放次数。";
+    }
+
+    async toggleFile() {
+      if (this.pending || this.destroyed) return;
       if (!this.audio.paused) {
-        this.audio.pause();
+        if (!this.item.strict) this.audio.pause();
         return;
       }
       if (!this.startedThisRun) {
         if (!this.canStartPlayback()) return;
         this.startedThisRun = true;
       }
-      this.audio.play().then(() => {
-        this.button.textContent = "暂停";
+      this.pending = true;
+      this.failed = false;
+      this.button.disabled = true;
+      try {
+        if (this.audio.error) this.audio.load();
+        if (this.audio.ended) this.audio.currentTime = 0;
+        await this.audio.play();
         this.updateFile();
-      }).catch((error) => {
-        this.note.textContent = `播放被浏览器阻止或音频格式不支持：${error.message}`;
-      });
+      } catch {
+        if (!this.destroyed) this.fileError();
+      } finally {
+        this.pending = false;
+      }
     }
 
     updateFile() {
       const audio = this.audio;
-      if (!audio) return;
+      if (!audio || this.failed || this.destroyed) return;
       const duration = audio.duration || 0;
       const current = audio.currentTime || 0;
-      this.range.value = duration ? String(Math.floor((current / duration) * 1000)) : "0";
+      this.range.value = duration ? String(Math.floor(current / duration * 1000)) : "0";
       this.time.textContent = `${fmt(current)} / ${fmt(duration)}`;
-      this.note.textContent = `真实音频。播放次数 ${this.playCount}/${this.limit || "不限"}。${this.limit && this.playCount >= this.limit && audio.paused ? "已达到本题播放上限。" : "可暂停继续，重新开始会计入次数。"}`;
-    }
-
-    playTts(forceReplay) {
-      if (!this.item.ttsText) {
-        this.note.textContent = "缺少 TTS 文本，无法朗读。";
-        return;
-      }
-      if (!forceReplay && this.ttsState === "playing") return;
-      if (!this.canStartPlayback()) return;
-
-      const utterance = {text:this.item.ttsText.replace(/^(Laura|Diego|Persona [1-4]|Ana|Periodista): /gm,"")};
-      utterance.lang = this.item.ttsLang || "es-ES";
-      utterance.rate = 0.92;
-      utterance.pitch = 1;
-      utterance.onstart = () => {
-        this.ttsState = "playing";
-        this.updateTtsNote("正在机器朗读。");
-      };
-      utterance.onpause = () => {
-        this.ttsState = "paused";
-        this.updateTtsNote("已暂停朗读。");
-      };
-      utterance.onresume = () => {
-        this.ttsState = "playing";
-        this.updateTtsNote("继续朗读中。");
-      };
-      utterance.onend = () => {
-        this.ttsState = "ended";
-        this.utterance = null;
-        this.updateTtsNote("朗读结束。");
-      };
-      utterance.onerror = (event) => {
-        this.ttsState = "idle";
-        this.updateTtsNote(`机器朗读失败：${event.error || "unknown"}`);
-      };
-      this.utterance = utterance;
-      this.updateTtsNote("准备朗读。");
-      window.SpanishVoice.play(utterance);
-    }
-
-    pauseTts() {
-      if (this.ttsState === "playing") window.SpanishVoice.pause();
-    }
-
-    resumeTts() {
-      if (this.ttsState === "paused") window.SpanishVoice.resume();
-    }
-
-    stopTts(silent) {
-      window.SpanishVoice.stop();
-      this.ttsState = "stopped";
-      this.utterance = null;
-      if (!silent) this.updateTtsNote("已停止朗读。");
-    }
-
-    updateTtsNote(prefix) {
-      if (!this.note) return;
-      const lang = this.item.ttsLang || "es-ES";
-      const state = prefix || "可播放机器朗读。";
-      this.note.textContent = `${state} 语言 ${lang}。播放次数 ${this.playCount}/${this.limit || "不限"}。`;
+      const locked = this.item.strict && this.startedThisRun;
+      const exhausted = this.limit && this.playCount >= this.limit && !this.startedThisRun;
+      this.button.disabled = !!(locked || exhausted);
+      this.button.textContent = exhausted ? "已播完" : locked ? "播放中" : audio.paused ? "播放" : "暂停";
+      const source = this.item.voiceLabel ? `西班牙西语 · ${this.item.voiceLabel}合成` : this.item.synthetic ? "合成音轨" : "本地录音";
+      const hint = exhausted ? "已达播放上限。" : this.item.strict ? "播放期间不可暂停或拖动。" : "可暂停和拖动。";
+      this.note.textContent = `${source} · ${this.playCount}/${this.limit || "不限"} 次。${hint}`;
     }
 
     destroy() {
+      this.destroyed = true;
       if (this.audio) {
         this.audio.pause();
-        this.audio.src = "";
+        this.audio.removeAttribute("src");
+        this.audio.load();
       }
-      if (this.mode === "tts") this.stopTts(true);
     }
   }
 

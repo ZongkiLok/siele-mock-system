@@ -14,7 +14,9 @@ node --test
 node - "$temp/site" <<'JS'
 const fs=require('node:fs'),path=require('node:path')
 const out=process.argv[2], html=fs.readFileSync('index.html','utf8')
-const files=['LICENSE','docs/guide.md','vendor/COPYING.txt','data/conjugate-esp-LICENSE.txt',
+require('./js/voice-tracks.js')
+const tracks = new Set(Object.values(SpanishTracks).map(([name])=>'audio-es/'+name))
+const files=[...tracks,'LICENSE','docs/guide.md','data/conjugate-esp-LICENSE.txt',
  'data/lucide-license.txt','data/fast-diff-LICENSE.txt','brand/icon-dark.svg',
  ...Array.from(html.matchAll(/(?:src|href)="([^"#]+)"/g),m=>m[1])]
 for(const file of files){

@@ -63,3 +63,28 @@ test("entry assets exist and recording stays local",()=>{
   }
   assert.doesNotMatch(read("js/recorder.js"),/fetch\(|XMLHttpRequest|sendBeacon|\/api\/recordings/);
 });
+test("offline listening: every public script maps to one time-coded MP3",()=>{
+  const {createHash}=require("node:crypto");
+  const box={};
+  vm.runInNewContext(read("js/voice-tracks.js"),box);
+  const tracks=box.SpanishTracks, names=new Set();
+  assert.equal(Object.keys(tracks).length,78);
+  assert.doesNotMatch(read("index.html"),/mespeak|spanish-voice/i);
+  for(const task of d.listening.tasks){
+    assert.equal(task.audioItems.length,1);
+    const [name,cues,speakers]=tracks[task.id];
+    const script=task.audioItems[0].transcript;
+    const hash=createHash("sha256").update(script).digest("hex").slice(0,12);
+    assert.equal(name,"es-"+hash+".mp3");
+    names.add(name);
+    assert.equal(cues.length,script.trim().split(/(?<=[.!?])\s+/).length);
+    assert.equal(cues[0],0);
+    assert.ok(cues.every((v,i)=>Number.isFinite(v)&&(!i||v>cues[i-1])));
+    assert.equal(speakers,["男女声","男女声","男女声","男女声","男声","女声"][task.taskNumber-1]);
+    const file=path.join(root,"audio-es",name);
+    assert.ok(fs.lstatSync(file).isFile());
+    assert.ok(fs.statSync(file).size>cues.at(-1)*10000);
+  }
+  assert.equal(names.size,66);
+  assert.deepEqual(fs.readdirSync(path.join(root,"audio-es")).filter(f=>!f.startsWith(".")).sort(),[...names].sort());
+});

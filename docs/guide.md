@@ -1,6 +1,6 @@
 # 西班牙语高阶训练中心
 
-**3.2.0 · Centro de Entrenamiento Avanzado de Español**
+**3.3.0 · Centro de Entrenamiento Avanzado de Español**
 
 在首页选好今天的学习时间。系统根据到期生词、错题和近期练习安排任务。目标默认是「日常学习」，考试日期可以留空。
 
@@ -34,7 +34,13 @@ Mac 包采用本机临时签名，未经过 Apple 公证。Windows 包未签名�
 
 在「SIELE」选择 Global、组合或单项，再选一组练习。限时模式按模块倒计时，听力每条最多播放两次。需要查看文字稿时请使用自由练习或听力工作台。提交后可查看答案和复盘。这里按答对项统计，听力的多选题会拆成多个计分项，不折算官方分数或 CEFR 等级。
 
-系统检测本机西语声音，找不到合适声音时使用随附的 meSpeak 离线合成器。内置声音较机械，可在听力工作台切换速度、逐句暂停、重听和听写。口语练习首次录音需要允许浏览器访问麦克风。两次录音可以分别回放或下载，录音保存在浏览器 IndexedDB，服务器没有录音上传接口。
+### 听力与口语
+
+78 个模拟听力任务使用 66 份不同的原稿和音轨。同稿复用，精听和模拟考试播放同一份文件。对话按角色换声，四人匹配题另有发言人编号提示。两种声音均为西班牙西语合成音，不能代表真实考场录音或多地口音。
+
+在「听力」选模拟练习 03 的 Tarea 1 试听对话。默认 1 倍速，可逐句暂停、重听或调速。点「设 A 点」标记开头，听到结尾点「设 B 点」，再点「AB 循环」。展开文字稿不会中断播放。限时模拟固定为 1 倍速，最多播放两次。
+
+口语练习首次录音需要允许浏览器访问麦克风。两次录音可以分别回放或下载，录音保存在浏览器 IndexedDB，服务器没有录音上传接口。
 
 ## 练习内容与限制
 
@@ -68,7 +74,9 @@ Mac 包采用本机临时签名，未经过 Apple 公证。Windows 包未签名�
 
 ## 来源和许可
 
-自有程序代码沿用 [MIT](../LICENSE)。随附 [meSpeak 2.0.2](https://www.npmjs.com/package/mespeak/v/2.0.2) 与西语规则由 Norbert Landsteiner、Mikola Lysenko 等基于 speak.js 和 eSpeak 开发，组合发行遵循 [GPL v3](../vendor/COPYING.txt)。[conjugate-esp](../data/conjugate-esp-LICENSE.txt)、[fast-diff](../data/fast-diff-LICENSE.txt) 和 [Lucide](../data/lucide-license.txt) 的许可单独保留。阅读中的变位索引由 conjugate-esp 生成。
+听力由 [Piper](https://github.com/OHF-Voice/piper1-gpl) 的 [es_ES-sharvard-medium 双人模型](https://huggingface.co/rhasspy/piper-voices/tree/main/es/es_ES/sharvard/medium) 在本地合成。模型卡所列训练语料为 Vincent Aubanel、María Luisa García Lecumberri 和 Martin Cooke 的 [SHARVARD](https://datashare.ed.ac.uk/handle/10283/574)（[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)，[论文](https://doi.org/10.3109/14992027.2014.907507)）。本项目用自编模拟稿分角色合成，处理句间停顿、均衡音量后编码为 MP3。安装包仅包含成品音轨，不含模型、训练语料或用户录音。
+
+自有程序代码沿用 [MIT](../LICENSE)。旧版源码保留的 [meSpeak](https://www.npmjs.com/package/mespeak/v/2.0.2) 遵循 [GPL v3](../vendor/COPYING.txt)，本版桌面安装包已移除该引擎。[conjugate-esp](../data/conjugate-esp-LICENSE.txt)、[fast-diff](../data/fast-diff-LICENSE.txt) 和 [Lucide](../data/lucide-license.txt) 的许可单独保留。阅读中的变位索引由 conjugate-esp 生成。
 
 词汇及阅读词典中来自[中文维基词典贡献者](https://zh.wiktionary.org/wiki/Category:西班牙語詞元)的释义经 [Kaikki](https://kaikki.org/zhwiktionary/) 提取、简繁转换、筛选、补充和修订，词库按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 分享。可按西语词头查询原词条历史。分级参考[塞万提斯学院课程计划](https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/indice.htm)、[wordfreq](https://github.com/rspeer/wordfreq) 和 [FrequencyWords](https://github.com/hermitdave/FrequencyWords)。
 

@@ -154,7 +154,7 @@
       const setCards = examSets.map(set=>`
         <section class="exam-line" data-kind="mock">
           <b>${set.id.slice(-2)}</b>
-          <div><h3>${escapeHtml(set.title)}</h3><small>AI 模拟练习 · 本机合成语音</small></div>
+          <div><h3>${escapeHtml(set.title)}</h3><small>AI 模拟练习 · 离线男女声</small></div>
           <span>阅读 ${set.questionCounts.reading} 题　听力 ${set.questionCounts.listening} 题　写作 ${set.taskCounts.writing}　口语 ${set.taskCounts.speaking}</span>
           <button data-start-set="${set.id}">开始练习</button>
         </section>`).join("");
@@ -498,37 +498,21 @@
             block.appendChild(details);
           }
           host.appendChild(block);
-          if (audioItem.audioPath) {
-            setTimeout(() => {
-              if(!audioHost.isConnected)return;
-              const settings = window.SieleStorage.getSettings();
-              const playerItem = {
-                id: this.key(task.id)+"_"+audioItem.id,
-                strict:this.session.strict, synthetic:!!audioItem.cues?.length,
-                audioMode: audioItem.audioMode || (audioItem.audioPath ? "file" : "tts"),
-                audio: audioItem.audioPath,
-                audioPath: audioItem.audioPath,
-                ttsText: audioItem.ttsText || audioItem.transcript || "",
-                ttsLang: audioItem.ttsLang || "es-ES",
-                playLimit: this.session.strict ? 2 : Number(settings.listeningPlayLimit ?? audioItem.playLimit ?? 2),
-              };
-              this.audioPlayers.push(new window.SieleAudioPlayer(audioHost, playerItem));
-            }, 0);
-          } else {
-            setTimeout(() => {
-              if(!audioHost.isConnected)return;
-              const settings = window.SieleStorage.getSettings();
-              const playerItem = {
-                id: this.key(task.id)+"_"+audioItem.id,
-                strict:this.session.strict, synthetic:!!audioItem.cues?.length,
-                audioMode: "tts",
-                ttsText: audioItem.ttsText || audioItem.transcript || "",
-                ttsLang: audioItem.ttsLang || "es-ES",
-                playLimit: this.session.strict ? 2 : Number(settings.listeningPlayLimit ?? audioItem.playLimit ?? 2),
-              };
-              this.audioPlayers.push(new window.SieleAudioPlayer(audioHost, playerItem));
-            }, 0);
+          if (!audioItem.audioPath) {
+            audioHost.textContent = "缺少离线音轨，请检查安装包。";
+            return;
           }
+          setTimeout(() => {
+            if (!audioHost.isConnected) return;
+            const settings = window.SieleStorage.getSettings();
+            const playerItem = {
+              id: this.key(task.id)+"_"+audioItem.id,
+              strict: this.session.strict, voiceLabel: audioItem.voiceLabel,
+              audioPath: audioItem.audioPath,
+              playLimit: this.session.strict ? 2 : Number(settings.listeningPlayLimit ?? audioItem.playLimit ?? 2),
+            };
+            this.audioPlayers.push(new window.SieleAudioPlayer(audioHost, playerItem));
+          }, 0);
         });
       }
       (task.materials || []).forEach((material) => {
