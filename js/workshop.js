@@ -13,7 +13,7 @@ window.addStudyWord=(w,m,c)=>{
  save('cardsV3',list);return true
 }
 const events=()=>read('eventsV3',[]),log=o=>save('eventsV3',[{at:Date.now(),date:day(),...o},...events()].slice(0,3000))
-const errors=()=>Object.entries(read('errorsV3')).filter(([,e])=>!e.done).sort((a,b)=>b[1].count-a[1].count)
+const errors=()=>Object.entries(read('errorsV3')).filter(([i,e])=>workshop.question(i)&&!e.done).sort((a,b)=>b[1].count-a[1].count)
 let last=Date.now(),tick=last
 for(const n of ['keydown','pointerdown','scroll','input'])document.addEventListener(n,()=>last=Date.now(),true)
 function flush(){
@@ -42,7 +42,7 @@ function plan(){
 const button=(r,l)=>`<button data-route="${r}">${esc(l||labels[r])}</button>`
 function home(c){
  const {minutes,left,keys,done}=plan(),goal=read('goalV3'),recent=read('lastActivity'),next=keys.find(k=>!done[k]?.completed&&(k!=='review'||due().length)),miss=errors(),count=due().length
- const why={review:count+' 个词已到期',grammar:miss.length?'上次错在「'+taller[miss[0][0]][0]+'」':'从一个具体语境判断用法',listening:'先盲听，再核对文字稿',reading:'读一段，收藏带原句的生词',speaking:'试录后，回听一次回答',writing:'写初稿，检查任务覆盖点',verbs:'遮住变位，再默写',exams:'考前冲刺 · 可选单项训练'}
+ const why={review:count+' 个词已到期',grammar:miss.length?'上次错在「'+workshop.question(miss[0][0])[0]+'」':'从一个具体语境判断用法',listening:'先盲听，再核对文字稿',reading:'读一段，收藏带原句的生词',speaking:'试录后，回听一次回答',writing:'写初稿，检查任务覆盖点',verbs:'遮住变位，再默写',exams:'考前冲刺 · 可选单项训练'}
  c.shell(`<div class="work"><div class="kicker">HOY　/　${day()}　 ·　${esc(goal.target||'日常学习')}${left>=0&&left!==null?'　距考试 '+left+' 天':''}</div>
  <div class="agenda"><section><h1>${next?'先练'+labels[next]:'今天的计划已完成'}</h1><p>${next?esc(why[next]||'继续练习'):'可以查看记录，或再读一篇文章。'}</p>
  <div class="actions"><button class="primary" id="begin">${next?'开始训练　→':'查看学习记录'}</button>${labels[recent.page]?'<button id="resume">继续'+labels[recent.page]+'</button>':''}</div>
@@ -51,29 +51,17 @@ function home(c){
  </section><aside><h2>今天学多久？</h2><div class="actions">${[15,30,60,90].map(t=>`<button data-min="${t}" aria-pressed="${t===minutes}">${t} 分</button>`).join('')}</div>
  <form id="goal"><label>自定分钟<input type="number" name="minutes" value="${minutes}" min="5" max="480" required></label><label>目标<select name="target">${['日常学习','A1','A2','B1','B2','C1','C2'].map(v=>`<option ${v===(goal.target||'日常学习')?'selected':''}>${v}</option>`).join('')}</select></label><label>考试日期（选填）<input type="date" name="exam" value="${esc(goal.exam)}"></label><button>更新安排</button></form>
  <h2>待复习</h2><div class="actions">${button('review',count+' 个生词')}${button('errors',miss.length+' 道错题')}</div><p>按到期生词、未解决的错题和近期较少练习的项目安排。</p>${button('records','学习分析与备份')}</aside></div></div>`)
- $('#begin').onclick=()=>c.show(next||'records',next==='grammar'&&miss.length?{i:+miss[0][0]}:{})
+ $('#begin').onclick=()=>c.show(next||'records',next==='grammar'&&miss.length?{i:miss[0][0]}:{})
  if($('#resume'))$('#resume').onclick=()=>c.show(recent.page,recent.options)
  $('#goal').onsubmit=e=>{e.preventDefault();let g=Object.fromEntries(new FormData(e.target));g.minutes=+g.minutes;save('goalV3',g);save('agendaV3',{});home(c)}
  document.querySelectorAll('[data-min]').forEach(b=>b.onclick=()=>{$('#goal').elements.minutes.value=b.dataset.min;$('#goal').requestSubmit()})
  document.querySelectorAll('[data-check]').forEach(b=>b.onclick=()=>{let a=read('daily'),r=a[day()]??={},k=b.dataset.check;r[k]={...r[k],completed:!r[k]?.completed};save('daily',a);home(c)})
 }
-function grammar(c){
- const i=c.options.i??(read('cursorV3',0)%taller.length),[title,q,a,b,zh,why,other]=taller[i],start=Date.now()
- c.shell(`<div class="work"><div class="kicker">GRAMÁTICA　/　${i+1} DE ${taller.length}</div><h1>${title}</h1><select aria-label="选知识点" id="topic">${taller.map(([v],j)=>`<option value="${j}" ${j===i?'selected':''}>${j+1} · ${v}</option>`).join('')}</select><div class="prompt" lang="es">${q}</div><div class="actions">${(Math.random()<.5?[a,b]:[b,a]).map(v=>`<button data-pick>${v}</button>`).join('')}</div><div id="explain" aria-live="polite"></div></div>`)
- $('#topic').onchange=e=>c.show('grammar',{i:+e.target.value})
- document.querySelectorAll('[data-pick]').forEach(el=>el.onclick=()=>{
-  const answer=el.textContent,ok=answer===a,all=read('errorsV3'),old=all[i]
-  document.querySelectorAll('[data-pick]').forEach(b=>b.disabled=true)
-  if(!ok||old){all[i]={...old,done:ok,count:(old?.count||0)+Number(!ok),answer:ok?old.answer:answer,at:ok?old.at:Date.now()};save('errorsV3',all)}
-  save('cursorV3',(i+1)%taller.length);log({type:'grammar',i,ok,answer,ms:Date.now()-start});c.setCompleted('grammar')
-  $('#explain').innerHTML=`<h2>${ok?'答对了':'这里用 '+a}</h2><p lang="es">${q.replace('___',a)}</p><p>${zh}</p><p>${why}</p><h3>换个语境</h3><p>${other}</p><button id="next" class="primary">下一题</button>`
-  $('#next').onclick=()=>c.show('grammar')
- })
-}
 function wrong(c){
- const items=Object.entries(read('errorsV3'))
- c.shell(`<div class="work"><div class="kicker">CORRECCIÓN</div><h1>错题重练</h1><p>语法错题按答题结果更新。${errors().length} 道待重练，重答正确后仍保留原记录。</p>${button('grammar','做一题')}${items.map(([i,x])=>`<article><h2>${taller[i][0]} · ${x.done?'已订正':'错 '+x.count+' 次'}</h2><p>${taller[i][1]}</p><p>上次误选 ${esc(x.answer)}　·　${day(new Date(x.at))}</p><select aria-label="错因" data-cause="${i}">${['待判断','语法','时态','虚拟式','生词','审题','粗心','逻辑'].map(v=>`<option ${x.reason===v?'selected':''}>${v}</option>`).join('')}</select> <button data-retry="${i}">重练</button></article>`).join('')}${read('recentErrors',[]).map(x=>`<article>${esc(x.summary)} · ${esc(x.module)}</article>`).join('')}</div>`)
- document.querySelectorAll('[data-retry]').forEach(b=>b.onclick=()=>c.show('grammar',{i:+b.dataset.retry}))
+ const items=Object.entries(read('errorsV3')).filter(([i])=>workshop.question(i)).sort((a,b)=>Number(a[1].done)-Number(b[1].done)||b[1].at-a[1].at)
+ c.shell(`<div class="work"><div class="kicker">CORRECCIÓN</div><h1>错题重练</h1><p>语法错题按答题结果更新。${errors().length} 道待重练，重答正确后仍保留原记录。</p>${button('grammar','去语法库')}${items.map(([i,x])=>`<article><h2>${workshop.question(i)[0]} · ${x.done?'已订正':'错 '+x.count+' 次'}</h2><p>${workshop.question(i)[1]}</p><p>上次误选 ${esc(x.answer)}　·　${day(new Date(x.at))}</p><select aria-label="错因" data-cause="${esc(i)}">${['待判断','语法','时态','虚拟式','生词','审题','粗心','逻辑'].map(v=>`<option ${x.reason===v?'selected':''}>${v}</option>`).join('')}</select> <button data-retry="${esc(i)}">重练</button> ${workshop.lessonLink(i)}</article>`).join('')}${read('recentErrors',[]).map(x=>`<article>${esc(x.summary)} · ${esc(x.module)}</article>`).join('')}</div>`)
+ document.querySelectorAll('[data-revisit]').forEach(b=>b.onclick=()=>c.show('grammar',{lesson:b.dataset.revisit}))
+ document.querySelectorAll('[data-retry]').forEach(b=>b.onclick=()=>c.show('grammar',{i:b.dataset.retry}))
  document.querySelectorAll('[data-cause]').forEach(b=>b.onchange=()=>{let all=read('errorsV3');all[b.dataset.cause].reason=b.value;save('errorsV3',all)})
 }
 function review(c){
@@ -91,5 +79,5 @@ function review(c){
  r.due=Date.now()+(g?r.days*86400000:600000);save('cardsV3',list);log({type:'review',term:r.term,g});if(!due().length)c.setCompleted('review');review(c)
  })
 }
-window.workshop={home,grammar,errors:wrong,review,theme,read,save,day,events,words,esc,labels,button}
+window.workshop={home,log,errors:wrong,review,theme,read,save,day,events,words,esc,labels,button}
 })()

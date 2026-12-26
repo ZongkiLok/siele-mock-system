@@ -41,7 +41,7 @@ func main() {
 	if err != nil {
 		client := http.Client{Timeout: 2 * time.Second, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
 		res, e := client.Get(url + "alive")
-		if e == nil && res.Header.Get("X-Classroom") == "centro-3.1.0" {
+		if e == nil && res.Header.Get("X-Classroom") == "centro-3.2.0" {
 			launch()
 			return
 		}
@@ -59,7 +59,7 @@ func main() {
 		}
 		last.Store(time.Now().Unix())
 		w.Header().Set("Cache-Control", "no-store")
-		w.Header().Set("X-Classroom", "centro-3.1.0")
+		w.Header().Set("X-Classroom", "centro-3.2.0")
 		w.Header().Set("Content-Security-Policy", "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; frame-ancestors 'none'; form-action 'none'; base-uri 'none'")
 		if r.URL.Path == "/alive" {
 			w.WriteHeader(204)

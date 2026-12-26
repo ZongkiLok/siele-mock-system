@@ -11,9 +11,10 @@ function preview(obj,info=''){
  if(!/^(spanishAdvanced|sieleMockB2):.+/.test(k)||typeof v!=='string')throw Error('记录格式错误')
  const x=JSON.parse(v)
  if(k.endsWith(':cardsV3')&&(!Array.isArray(x)||!x.every(r=>r&&typeof r.term==='string'&&Array.isArray(r.contexts)&&Number.isFinite(r.due))))throw Error('生词格式错误')
+ if(k.endsWith(':grammarRun')&&!workshop.validRun(x))throw Error('语法练习进度与当前版本不匹配')
  if(k.endsWith(':eventsV3')&&!Array.isArray(x))throw Error('训练记录格式错误')
  if(k.endsWith(':goalV3')&&(!Number.isInteger(x.minutes)||x.minutes<5||x.minutes>480))throw Error('计划时间不正确')
- if(k.endsWith(':errorsV3')&&Object.keys(x).some(i=>!taller[i]))throw Error('错题编号不匹配')
+ if(k.endsWith(':errorsV3')&&Object.keys(x).some(i=>!workshop.question(i)))throw Error('错题编号不匹配')
  const old=localStorage.getItem(k);if(old===null)n++;else if(old===v)same++
  }
  return confirm(info+'新增 '+n+' 项，替换 '+(Object.keys(obj).length-n-same)+' 项，相同 '+same+' 项。将先下载当前文字记录备份，再恢复。继续？')
@@ -48,7 +49,7 @@ function records(c,days=7){
  $('#auto').onclick=()=>{save('settings',{...read('settings'),theme:'auto'});workshop.theme();$('#auto').textContent='已跟随系统'}
  const csv=v=>'"'+String(v??'').replace(/^([=+@-])/,"'$1").replaceAll('"','""')+'"'
  $('#csv').onclick=()=>download('生词.csv','\ufeff单词,释义,语境,遗忘次数\r\n'+words().map(w=>[w.term,w.meaning,w.contexts.join(' / '),w.fails].map(csv).join(',')).join('\r\n'),'text/csv')
- $('#mistakes').onclick=()=>download('错题.md',Object.entries(read('errorsV3')).map(([i,e])=>'## '+taller[i][0]+'\n\n'+taller[i][1]+'\n\n误选 '+e.answer+' → '+taller[i][2]+'\n\n'+taller[i][5]).join('\n\n'))
+ $('#mistakes').onclick=()=>download('错题.md',Object.entries(read('errorsV3')).map(([i,e])=>'## '+workshop.question(i)[0]+'\n\n'+workshop.question(i)[1]+'\n\n误选 '+e.answer+' → '+workshop.question(i)[2]+'\n\n'+workshop.question(i)[5]).join('\n\n'))
  $('#notes').onclick=()=>download('阅读.md',Object.entries(read('readingProgress')).map(([id,r])=>'## '+id+'\n\n'+[...(r.underlines||[]),...(r.notes||[])].map(n=>typeof n==='string'?n:Object.values(n).filter(x=>typeof x==='string').join(' · ')).join('\n\n')).join('\n\n'))
 }
 Object.assign(workshop,{records,preview,restore,editor})

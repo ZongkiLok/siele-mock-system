@@ -2,7 +2,7 @@
   const ADV_PREFIX = "spanishAdvanced:";
   const MODULES = [
     ["home", "今日计划"], ["reading", "长篇阅读"], ["listening", "听力"],
-    ["lexicon", "词汇库"], ["verbs", "动词变位"], ["speaking", "口语"], ["writing", "写作"], ["grammar","语法"], ["review","复习"], ["errors","错题"], ["exams", "SIELE"], ["materials", "资料"], ["records","分析"],
+    ["lexicon", "词汇库"], ["verbs", "动词变位"], ["speaking", "口语"], ["writing", "写作"], ["grammar","语法库"], ["review","复习"], ["errors","错题"], ["exams", "SIELE"], ["materials", "资料"], ["records","分析"],
   ];
   const SELF_DIMENSIONS = ["任务完成", "信息完整", "结构清楚", "流利度", "词汇范围", "语法准确", "发音清晰", "连接表达", "停顿控制", "自然度"];
   const PLAN_LABELS = { verbs:"动词变位", exams:"题库", materials:"资料", reading: "阅读", listening: "听力", lexicon: "词汇库", vocabulary: "词汇", speaking: "口语", writing: "写作" };
@@ -93,6 +93,7 @@
       window.SpanishTrainingCenter = this;
       const id=new URLSearchParams(location.search).get("reading");
       if(window.localReadingImports?.some(x=>x.id===id)||window.readingImports?.some(x=>x.id===id))this.show("reading",{tab:"imports",id});
+      else if(location.hash==="#grammar")this.show("grammar");
       else this.show("home");
     }
 

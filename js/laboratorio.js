@@ -79,11 +79,12 @@
   dlg.innerHTML='<form method="dialog"><button style="float:right">关闭</button><h2>搜索训练内容</h2></form><input type="search" aria-label="搜索训练内容" placeholder="西语、中文、语法或任务名称"><div id="matches"></div>'
   document.body.append(dlg)
   const input=dlg.querySelector('input'),list=dlg.querySelector('#matches')
-  const entries=[...Array.from(document.querySelectorAll('nav [data-route]'),b=>[b.textContent,b.dataset.route,{}]),...taller.map(([t,q],i)=>[t+' · '+q,'grammar',{i}]),...c.advanced.writing.map(x=>['写作 · '+x.title,'writing',{id:x.id}]),...c.examData.listening.tasks.map(x=>['听力 · '+x.title,'listening',{id:x.id}]),...[...(window.localReadingImports||[]),...(window.readingImports||[])].map(x=>['导入 · '+x.title,'reading',{tab:'imports',id:x.id}]),...SPANISH_LEXICON.map(([l,w,p,z])=>[w+' · '+p+' · '+z+' · '+l,'lexicon',{word:w}])]
+  const entries=[...Array.from(document.querySelectorAll('nav [data-route]'),b=>[b.textContent,b.dataset.route,{}]),...workshop.lessonSearch(),...taller.map(([t,q],i)=>[t+' · '+q,'grammar',{i}]),...c.advanced.writing.map(x=>['写作 · '+x.title,'writing',{id:x.id}]),...c.examData.listening.tasks.map(x=>['听力 · '+x.title,'listening',{id:x.id}]),...[...(window.localReadingImports||[]),...(window.readingImports||[])].map(x=>['导入 · '+x.title,'reading',{tab:'imports',id:x.id}]),...SPANISH_LEXICON.map(([l,w,p,z])=>[w+' · '+p+' · '+z+' · '+l,'lexicon',{word:w}])]
   const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0301\u0308]/g,'')
   input.oninput=()=>{
    const q=norm(input.value.trim())
-   const found=entries.filter(([s])=>norm(s).includes(q)).sort((a,b)=>Number(norm(b[0]).startsWith(q))-Number(norm(a[0]).startsWith(q))).slice(0,24)
+   const rank=([s,,opt])=>!q?0:opt.lesson&&norm(s).split(' · ').some(part=>part.startsWith(q))?3:norm(s).startsWith(q)?2:opt.lesson?1:0
+   const found=entries.filter(([s])=>norm(s).includes(q)).sort((a,b)=>rank(b)-rank(a)).slice(0,24)
    list.replaceChildren()
    if(!found.length)list.textContent='没有匹配项，请换个关键词。'
    for(const [name,page,opts] of found){
