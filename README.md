@@ -29,6 +29,18 @@
 ![带原句的生词复习](docs/images/review.png)
 </details>
 
+## 为什么是 llega，有时却是 llegue？
+
+*Cuando llega el barco, llamo al agente.* 每次船到港，我就给代理打电话。
+
+*Cuando llegue el barco, llamaré al agente.* 等船到了，我会给代理打电话。
+
+第一句讲惯例，第二句在等一件尚未发生的事。到「语法库」搜 **cuando**，可以对照两种说法。点「只练新语境」，试试换成开会、发消息时怎么说。
+
+| [A1–C1 语法库](docs/guide.md#语法库) · 147 个知识点 | 1,094 道配套练习 · 选词、默写和错题复练 |
+|:---|:---|
+| ![搜索 cuando，查看时间从句的结构和中英对照](docs/images/grammar.png) | ![新语境练习，答完看解析并回到对应语法](docs/images/grammar-practice.png) |
+
 ## 怎么打开
 
 **Mac** 打开 DMG，把应用拖到「应用程序」。**Windows x64** 双击 EXE。两者都在默认浏览器打开，无需另装运行环境。Mac 版未公证，Windows 版未签名，系统可能提示安全警告。也可以[下载网页源码](https://github.com/ZongkiLok/siele-mock-system/archive/refs/heads/main.zip)，解压后打开 `index.html`。
